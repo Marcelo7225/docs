@@ -1,7 +1,7 @@
 ---
-title: 'Simulation Rounds: How Social Reactions Unfold'
+title: 'Simulation Rounds: How Agent Reactions Unfold Over Time'
 sidebarTitle: 'Rounds'
-description: 'Learn how SimLab-lite runs multi-round social reaction simulations and what each round captures about your market.'
+description: 'Learn how SimLab-lite runs multi-round social reaction simulations, what each round type tests, and how round output feeds your causal analysis.'
 ---
 
 A simulation round is a single step in which agents encounter a specific stimulus and react to it. Rounds are how SimLab-lite turns a static population of profiles into a dynamic social process — each round advances the narrative, surfaces new friction, and shows you which agents shifted, which blocked, and which amplified. By the end of three to five rounds, you have a structured record of how your offer travels (or stalls) through your synthetic market.
@@ -36,7 +36,7 @@ Every round produces the following fields per agent reaction and for the round a
 
 | Field | Description |
 |---|---|
-| `round_number` | Sequential round identifier |
+| `round` | Sequential round identifier |
 | `stimulus` | The specific input agents are reacting to |
 | `agent_reactions` | Per-agent records: reaction type, reason, plausible quote, behavioral signal, confidence |
 | `emergent_patterns` | Cross-agent observations — what narrative or dynamic is consolidating |

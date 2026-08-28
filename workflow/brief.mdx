@@ -1,5 +1,5 @@
 ---
-title: 'Writing an Effective Marketing Brief'
+title: 'Define Your Marketing Brief for SimLab-lite Simulations'
 sidebarTitle: 'Brief'
 description: 'Learn what to include in a SimLab-lite marketing brief so every downstream simulation stage produces accurate, specific, and actionable results.'
 ---
@@ -8,20 +8,20 @@ Every SimLab-lite simulation begins with a brief — and everything that comes a
 
 ## What the Brief Contains
 
-The brief normalizes your inputs into a structured file called `00_brief.md`. SimLab-lite reads this file as the single source of truth for the entire simulation. Every agent archetype, every narrative tension, and every experiment design derives from the decisions you capture here.
+The brief normalizes your inputs into a structured file called `00_brief.md`. SimLab-lite reads this file as the single source of truth for the entire simulation. Every agent archetype, every narrative tension, and every experiment design derives from the decisions you capture here. The required fields are:
 
 <CardGroup cols={2}>
+  <Card title="Brand / Product / Offer" icon="tag">
+    What you are selling, to whom, and what the core value proposition is.
+  </Card>
   <Card title="Decision to Inform" icon="bullseye">
     The specific business question the simulation should answer — for example, which message and channel to prioritize.
-  </Card>
-  <Card title="Stimulus to Test" icon="flask">
-    The campaign message, offer, or creative concept you want to expose to simulated agents.
   </Card>
   <Card title="Initial Audience" icon="users">
     Known segments, demographics, and any excluded audiences. The more concrete, the better.
   </Card>
-  <Card title="Brand / Product / Offer" icon="tag">
-    What you are selling, to whom, and what the core value proposition is.
+  <Card title="Stimulus to Test" icon="flask">
+    The campaign message, offer, or creative concept you want to expose to simulated agents.
   </Card>
   <Card title="Channels" icon="share-nodes">
     Where the stimulus will appear — LinkedIn, Meta, Google Search, WhatsApp, and so on.
@@ -63,7 +63,7 @@ If you prefer to move fast, type **`proceed`** at any point. SimLab-lite will de
 
 The following brief is the one used in SimLab-lite's B2B automation demo case. Use it as a formatting reference when you write your own.
 
-```markdown
+```markdown title="00_brief.md"
 # Brief Operativo
 
 ## Identificacion
@@ -128,7 +128,7 @@ After normalization, `00_brief.md` holds the following structured sections:
 | `Audiencia` | Target segments, excluded segments |
 | `Mercado` | Competitors, substitutes, category context, cultural context |
 | `Restricciones` | Channels, budget, timing, legal limits |
-| `Evidencia Disponible` | Real data, assumptions, and open unknowns |
+| `Evidencia Disponible` | Real data, explicit assumptions, and open unknowns |
 | `Objeciones Esperadas` | Friction points already anticipated |
 
 <Tip>
