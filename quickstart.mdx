@@ -1,47 +1,113 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: 'Run Your First SimLab-lite Social Marketing Simulation'
+sidebarTitle: 'Quickstart'
+description: 'Run your first social marketing simulation with SimLab-lite in under five minutes using a complete example prompt and the included demo case.'
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+SimLab-lite ships with a fully validated demo case so you can confirm everything works before you run a simulation of your own. Follow the steps below to clone the repo, validate the demo, and fire off your first complete simulation prompt — all in a single session inside Codex, ChatGPT Code, or Claude.
 
 ## Prerequisites
 
-Before you begin, you must have:
+Before you begin, make sure you have the following:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- **Git** installed on your machine ([git-scm.com](https://git-scm.com))
+- Access to one of: **Codex**, **ChatGPT Code** (Code Interpreter), or **Claude**
+- Python 3.8 or later (required only for the validation script)
 
-## Get started
+## Steps
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Clone the repository">
+    Open your terminal and clone SimLab-lite to a local directory:
 
     ```bash
-    npm install your-package
+    git clone https://github.com/Marcelo7225/SimLab-lite.git
+    cd SimLab-lite
     ```
+
+    You now have the full skill definition, reference files, templates, and the demo case available locally.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Validate the included demo case">
+    Run the validation script against the bundled demo case to confirm your environment is ready:
 
     ```bash
-    your-cli init
+    python scripts/validate_case.py assets/demo_case --json
     ```
+
+    A healthy installation returns:
+
+    ```json
+    {
+      "status": "complete",
+      "completion_score": 100
+    }
+    ```
+
+    <Note>
+      If the script reports missing files, make sure you are running it from the repo root (`SimLab-lite/`) and that your Python version is 3.8 or later.
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Open your AI environment">
+    Open Codex, ChatGPT Code, or Claude. If you are using **Codex as a skill**, see the [Installation guide](/installation) to register the repo under `~/.codex/skills` first — this step is optional for a quickstart.
+
+    For ChatGPT Code or Claude, you can attach or paste the contents of `SKILL.md` directly into your conversation to give the model full context.
+  </Step>
+
+  <Step title="Run your first simulation">
+    Paste the following prompt into your AI environment. It is a complete, production-style request based on the B2B automation example in the README — every phase of the pipeline is specified so you see the full output chain in one shot.
+
+    ```text
+    Use SimLab-lite to socially simulate this campaign:
+
+    Offer: commercial automation consulting for B2B SMEs.
+    Market: Colombia.
+    Goal: generate qualified demos.
+    Audience: owners, commercial managers, and operations leads.
+    Channels: LinkedIn, WhatsApp, referrals, and email.
+    Constraint: limited budget, maximum 4 weeks.
+
+    I want:
+    - 20 agents.
+    - 5 social reaction rounds.
+    - Interviews with extreme and ambiguous profiles.
+    - Causal map.
+    - Prescriptive decisions.
+    - 5 experiments.
+    - Final war room with causal discipline.
+    - Executive research report for client.
     ```
+
+    SimLab-lite will work through every phase of the pipeline sequentially, producing each artifact in turn.
+  </Step>
+
+  <Step title="Review your output">
+    After the simulation completes you should have all of the following artifacts — either as in-conversation output or as local case files under `cases/<your-slug>/`:
+
+    | Artifact | File | Description |
+    |---|---|---|
+    | Brief | `00_brief.md` | Normalised offer, audience, constraints, and assumptions |
+    | Social Map | `01_social_map.md` | Segments, tensions, channels, and social friction |
+    | Agents | `02_agents.json` | 20 synthetic profiles with motivations and objections |
+    | Rounds | `03_rounds.jsonl` | 5 rounds of social reaction and narrative shift |
+    | Interviews | `04_interviews.md` | Dialogue with promoters, sceptics, blockers, and ambiguous agents |
+    | Causal Map | `05_causal_map.md` | Testable cause-and-effect hypotheses |
+    | Prescriptions | `06_prescriptions.md` | Decisions with social rationale, causal mechanism, and risk |
+    | Experiments | `07_experiments.md` | 5 A/B experiments with metrics and decision criteria |
+    | War Room | `08_war_room_final.md` | Strategic synthesis with monitoring signals |
+    | Research Report | `09_research_report.md` | Executive deliverable for client presentation |
+
+    <Tip>
+      Validate a completed local case at any time with `python scripts/validate_case.py cases/<your-slug> --json`. A score of 100 confirms every required artifact is present.
+    </Tip>
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What Comes Next?
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Once you have run your first simulation, explore these resources to go deeper:
+
+- **[Installation](/installation)** — Set up SimLab-lite as a registered Codex skill for one-line activation on any future campaign.
+- **[Workflow reference](/workflow)** — Understand every phase in detail, including checkpoint logic and recalibration when real data arrives.
+- **[Agent Bank](/reference/agent-bank)** — Learn how the 24 built-in archetypes are distributed and how to customise agent populations for niche markets.

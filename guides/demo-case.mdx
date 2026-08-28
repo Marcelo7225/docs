@@ -1,0 +1,102 @@
+---
+title: 'Exploring the Included Demo Case'
+sidebarTitle: 'Demo Case'
+description: 'Walk through the SimLab-lite demo case — a complete end-to-end simulation you can study and use as a template for your own campaigns.'
+---
+
+SimLab-lite ships with a fully completed simulation in `assets/demo_case/` — a social marketing campaign for an anonymous online education platform in Colombia targeting professionals aged 25–40. Every one of the 11 required case files is present and populated, the case passes validation with a perfect score, and the executive research report is included in full. Before you run your first real simulation, study this case. It shows you exactly what "done" looks like at every stage.
+
+<Note>
+  The demo case represents a complete, validated SimLab-lite simulation and serves as the gold standard for understanding expected output quality. When in doubt about what a stage's output should look like, open the corresponding file here.
+</Note>
+
+## Validate the Demo Case
+
+Confirm the demo case is intact and complete by running the validator before you do anything else.
+
+```bash
+python scripts/validate_case.py assets/demo_case --json
+```
+
+A healthy demo case returns:
+
+```json
+{
+  "status": "complete",
+  "completion_score": 100
+}
+```
+
+If you see any other output, regenerate the demo (see below) and validate again.
+
+## The Case at a Glance
+
+The demo simulates a campaign decision for a certified short-course platform competing against Platzi, Coursera, and free alternatives. The core question: which message and channel should be prioritized to increase qualified leads without eroding trust? The simulation runs 18 synthetic agents through 5 social reaction rounds, surfaces a critical tension between "certificate" and "verifiable skill," and closes with 4 causal hypotheses, 5 prescriptions, and 5 A/B experiments.
+
+## File-by-File Walkthrough
+
+Each file in `assets/demo_case/` corresponds to one stage of the simulation workflow.
+
+### `CASE_INDEX.md` — Index and Stage Tracker
+
+The index file is your session dashboard. It records the case name (`Educacion Online Colombia`), current stage (`complete`), last update date, active assumptions, pending decisions, and a checkbox list confirming all 10 output files are present. Check this file first when resuming a case mid-session.
+
+### `00_brief.md` — The Marketing Brief
+
+The brief is the simulation's foundation. It defines the offer (certified short courses), the audience (Colombian professionals, 25–40, seeking better employability), the decision to inform (message and channel priority), the channels (LinkedIn, Meta, Google Search, WhatsApp), known objections, competitors, and the key constraint — no guaranteed employment promises. Everything the engine generates downstream is traceable back to this document.
+
+### `01_social_map.md` — The Social Landscape
+
+The social map identifies the groups, influencers, blockers, competing narratives, and social pressure channels that make up the market. In the demo, this includes skeptical certificate buyers, silent researchers, aspirational learners, financial blockers, and expert validators — each with their own incentives and friction points. The map makes the agent roster coherent and grounded.
+
+### `02_agents.json` — 18 Synthetic Agents
+
+The agents file contains 18 structured profiles covering every buyer posture and influence role: probable buyers, skeptics, price hunters, expert influencers, corporate financial gatekeepers, reputational detractors, and more. Each agent has a name, role, motivation, objections, message sensitivity, and a behavioral description. These agents are the simulation's cast — every round, interview, and hypothesis traces back to how they reacted.
+
+### `03_rounds.jsonl` — Simulation Rounds
+
+The rounds file records 5 sequential exposures. Each round presents the agents with a different stimulus — base certificate message, competitive comparison, strong objections, adjusted project-based message, and a proposed nurture sequence — and logs reactions, representative quotes, behavioral signals, and emergent patterns. This is where the simulation's core insight appears: the certificate message attracts attention but does not generate trust; the verifiable project message does.
+
+### `04_interviews.md` — Agent Interviews
+
+After the rounds, 8 agents are interviewed in depth: two promoters, two skeptics, one blocker, two influencers, and one ambiguous buyer. The interviews surface what moved each agent, what stopped them, what sounded false, and what evidence they would need to convert. Key quotes from A01, A03, A09, A10, A15, and A18 directly feed the causal hypotheses.
+
+### `05_causal_map.md` — Causal Hypotheses
+
+The causal map translates observed simulation patterns into testable cause-and-effect statements. Four hypotheses are documented: repositioning the message from "certificate" to "verifiable project" increases qualified leads; adding recruiter or expert authority increases trust; allowing exploration before the form improves lead quality; and an inflated employability promise risks public backlash. Each hypothesis names the intervention variable, the mechanism, the expected outcome, and the moderating risks.
+
+### `06_prescriptions.md` — Prescriptive Decisions
+
+Prescriptions convert the causal map into a sequenced action plan. The demo case organizes these into four tiers: **do now** (reposition the claim), **test this week** (recruiter/expert piece), **prepare next** (open landing page before the form), and **avoid for now** (guaranteed employment language). Every prescription links back to its supporting evidence in the rounds and interviews.
+
+### `07_experiments.md` — A/B Experiments
+
+Five A/B experiments are designed, each with a hypothesis, two variants, a primary metric, a secondary metric, and a recommended budget level. Experiment 1 tests certificate versus verifiable project in ad copy. Experiment 2 compares a brand ad against a short recruiter video. Experiment 3 compares an early-form landing page against an open-content page. Experiments 4 and 5 test CTA sequencing and the strength of the employability claim. All five are directly executable against real media budgets.
+
+### `08_war_room_final.md` — War Room Synthesis
+
+The war room closes the simulation with a live, disciplined strategic read: what to do, what not to do, what to test, and what signals to monitor. It names the priority segments (pressured professionals, silent researchers), the highest-leverage message move (verifiable project), the key risk (reputational backlash from overclaiming), and the monitoring signals that would confirm or contradict the hypotheses in the real world.
+
+### `09_research_report.md` — Executive Research Report
+
+The research report transforms the entire simulation into a client-ready document. It explains what was done, how the simulation works, who the agents are, what happened in each round, what the interviews revealed, what causal hypotheses emerged, and what experiments are recommended — all in clear, executive language with a traceable evidence table. Use this file as the template whenever a simulation needs to be presented to a client or leadership team.
+
+## Use the Demo as a Template
+
+Copy the demo case folder into a new directory and replace each file's content stage by stage as your simulation progresses.
+
+```bash
+cp -r assets/demo_case/ cases/<your-case-name>/
+```
+
+Start by replacing `00_brief.md` with your own brief, then clear the remaining files and let the simulation engine populate them. Run the validator after each stage to confirm the file structure stays intact.
+
+## Regenerate the Demo
+
+If you want to restore the demo case to its original state or study how it was generated programmatically, run:
+
+```bash
+python scripts/write_demo_case.py
+```
+
+This script rebuilds the entire `assets/demo_case/` folder from scratch, including all 11 files and the session memory structure.

@@ -1,0 +1,88 @@
+---
+title: 'How SimLab-lite Simulations Work'
+sidebarTitle: 'Overview'
+description: 'Learn how SimLab-lite converts a marketing brief into a structured simulation chain ending in strategic decisions and experiments.'
+---
+
+SimLab-lite turns a marketing brief into a living social experiment — without a backend, dashboard, or statistical engine. You describe your offer, audience, and stimulus, and SimLab-lite builds a synthetic population, runs it through multiple rounds of social reaction, extracts causal hypotheses, and delivers a war room of prioritized decisions and testable experiments. The entire process runs conversationally inside Codex, ChatGPT Code, or Claude, and every artifact lives in local case files you own.
+
+## What "Social Simulation" Means Here
+
+A SimLab-lite simulation is **not** a statistical model or a predictive system. It is a structured narrative exercise: synthetic agents with distinct motivations, objections, and channels react to a stimulus across several rounds. Their reactions surface friction points, narrative shifts, and behavioral signals that you would otherwise discover only after spending money on a live campaign.
+
+The output is a set of **structured hypotheses, decisions, and experiments** — not market predictions. Every finding carries an epistemic qualifier: *the simulation suggests*, *the probable mechanism*, *worth validating*. SimLab-lite helps you think rigorously before spending, not replace the real-world test that ultimately decides.
+
+## Where Memory Lives
+
+All case artifacts are saved as **local files in a session folder** — `cases/<your-case-slug>/`. There is no server, no cloud sync, and no dashboard. The case folder is your memory across sessions. Validate it at any time with `scripts/validate_case.py`.
+
+## The Nine-Stage Pipeline
+
+<Steps>
+  <Step title="Brief">
+    Capture the offer, audience, stimulus, channels, constraints, objections, and any available evidence. SimLab-lite structures this into `00_brief.md` and declares explicit assumptions when information is missing. This file anchors every downstream stage.
+  </Step>
+
+  <Step title="Social Map">
+    Build a picture of the social landscape around your offer: actors, segments, influence relationships, dominant narratives, tensions, and friction points. The social map (`01_social_map.md`) prevents agents from being created in a vacuum — they reflect real social dynamics of your market.
+  </Step>
+
+  <Step title="Agents">
+    Generate 15–30 synthetic profiles drawn from a 24-archetype bank. Each agent carries motivations, objections, channels, price sensitivity, influence level, a baseline belief, and a decision trigger. The default population is 18 agents when you don't specify a count. The population always includes promoters, pragmatic/neutral profiles, skeptics, blockers, and influencers. Agents are stored in `02_agents.json`.
+  </Step>
+
+  <Step title="Rounds">
+    Run 3–5 rounds of social reaction (ideal: 5). Each round exposes agents to a specific stimulus — an initial message, a social comparison, an objection, an adjusted offer, or a simulated outcome — and records reactions, plausible quotes, behavioral signals, and emerging narrative patterns. Rounds are stored as JSONL records in `03_rounds.jsonl`.
+  </Step>
+
+  <Step title="Interviews">
+    Conduct structured interviews with at least seven agents: two promoters, two skeptics, one blocker, one influencer, and one ambiguous profile. Interviews reveal *why* agents shifted (or didn't), which objections persisted, and what narrative gained strength. Results live in `04_interviews.md`.
+  </Step>
+
+  <Step title="Causal Map">
+    Translate the patterns from rounds and interviews into directed causal hypotheses. Use the DAG (directed acyclic graph) format to map which variables influence which outcomes through which mechanisms. Every hypothesis names the simulated evidence, affected segments, potential confounders, and a real-world validation signal. Stored in `05_causal_map.md`.
+  </Step>
+
+  <Step title="Prescriptions">
+    Convert each causal hypothesis into an actionable decision with a social reason (what agents showed), a causal reason (the probable mechanism), a target segment and channel, a risk assessment, and an associated experiment. Stored in `06_prescriptions.md`.
+  </Step>
+
+  <Step title="Experiments">
+    Design concrete A/B experiments to validate the highest-priority prescriptions in the real world. Each experiment specifies the hypothesis it tests, the segment, the A/B variants, the channel, the primary metric, the decision criterion, and the interpretation risk. Stored in `07_experiments.md`.
+  </Step>
+
+  <Step title="War Room">
+    Close the simulation with a strategic synthesis in `08_war_room_final.md`: recommended decisions, discarded options, prioritized causal hypotheses, actionable experiments, sensitive segments, high-potential messages, critical objections, and monitoring signals. The war room is the deliverable you act on.
+
+    **Optional — Research Report:** When the case is destined for a client or executive presentation, SimLab-lite can also generate `09_research_report.md` — a polished executive document that explains what was done, how the simulation worked, and what the findings mean, in language accessible to a non-technical audience.
+  </Step>
+</Steps>
+
+## Pipeline at a Glance
+
+```text
+Brief
+  └─► Social Map
+        └─► Agents (15–30 synthetic profiles)
+              └─► Rounds (3–5 reaction cycles)
+                    └─► Interviews (7+ agents)
+                          └─► Causal Map (DAG hypotheses)
+                                └─► Prescriptions (decisions + risks)
+                                      └─► Experiments (A/B designs)
+                                            └─► War Room (strategic close)
+                                                  └─► Research Report [optional]
+```
+
+## The Epistemic Posture
+
+SimLab-lite is explicit about what it is and isn't:
+
+| What simulations produce | What simulations do not produce |
+|---|---|
+| Structured hypotheses | Causal proof |
+| Prioritized decisions | Market predictions |
+| Testable A/B experiments | Representative survey data |
+| Narrative friction signals | Statistical significance |
+| Plausible agent behavior | Real customer behavior |
+
+Always frame findings with language like *"the simulation suggests…"*, *"the probable mechanism is…"*, or *"worth validating in the field."* The simulation surfaces assumptions and orders your thinking — the real market decides.

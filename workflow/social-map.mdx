@@ -1,0 +1,102 @@
+---
+title: 'Mapping the Social Landscape of Your Market'
+sidebarTitle: 'Social Map'
+description: 'Learn how SimLab-lite builds a social map of your market, identifying key segments, influence relationships, competing narratives, and friction points.'
+---
+
+Before SimLab-lite creates a single agent, it builds a picture of the world those agents will inhabit. The social map is that picture — a structural layer that describes who exists in your market, how they relate to one another, and where friction and narrative conflict already live. Without it, agents are generic personas floating in a vacuum. With it, they are actors embedded in a specific social reality, capable of reflecting the tensions your campaign will actually face.
+
+## What the Social Map Is
+
+The social map answers a foundational question: *what is the social structure of the market you are entering?* It identifies the buyers, users, influencers, blockers, competitors, and substitutes — and, critically, it maps the relationships between them. Who legitimizes whom? Who poisons trust for whom? Where does a message spread naturally, and where does it hit a wall?
+
+This structural analysis lives in `01_social_map.md` and feeds directly into agent creation. Segments in the social map become agent archetypes. Tensions in the social map become objections. Contagion points become the channels and triggers that can unlock adoption. Friction points become the obstacles your experiments must address.
+
+## Contents of `01_social_map.md`
+
+<AccordionGroup>
+  <Accordion title="Actors" icon="users">
+    Everyone who plays a role in the buying or rejection process — buyers, users, influencers, blockers, financial decision-makers, competitors, and substitute providers. The social map lists their roles and how they interact.
+  </Accordion>
+  <Accordion title="Segments" icon="chart-pie">
+    Discrete audience groups defined by motivation, objection pattern, dominant channel, and estimated weight in the market. Each segment becomes a cluster of agents in the simulation.
+  </Accordion>
+  <Accordion title="Influence Relationships" icon="arrow-right-arrow-left">
+    Who legitimizes whom. Which voices reduce perceived risk for which segments. How peer recommendations, expert endorsements, and recruiter signals flow through the audience.
+  </Accordion>
+  <Accordion title="Narratives" icon="message">
+    The active stories circulating in the market about your category — favorable, neutral, critical, and competitive. These are the narratives your stimulus must navigate, reinforce, or displace.
+  </Accordion>
+  <Accordion title="Tensions" icon="bolt">
+    The underlying conflicts that make buying decisions hard: functional tensions (real skill vs. decorative diploma), emotional tensions (hope of progress vs. fear of being deceived), economic tensions (paid option vs. free alternative), and cultural tensions (local trust vs. generic brand).
+  </Accordion>
+  <Accordion title="Contagion & Friction Points" icon="fire">
+    Contagion points are the moments or messages that can spread organically — a real case study, a recruiter endorsement, a peer recommendation. Friction points are the structural obstacles — lack of time, price, credibility gaps, and narrative misreading.
+  </Accordion>
+</AccordionGroup>
+
+## How to Trigger the Social Map
+
+Trigger the social map in either of these ways:
+
+- **Use the `/mapa-social` command** after submitting your brief. SimLab-lite will analyze the brief and construct the full social map.
+- **Include rich market context in your brief** — describing competitors, substitutes, audience segments, and cultural signals. The engine will extract these when building the map automatically as part of the full simulation flow.
+
+<Note>
+  The social map is the context in which agents behave. It is not a list of personas — it is the social physics of your market. An agent without a social map is like an actor without a stage: they can recite lines, but they cannot react to what is happening around them. Always build the social map before moving to agent creation.
+</Note>
+
+## How the Social Map Shapes Agent Creation
+
+Every field in the social map has a direct downstream effect on the agents SimLab-lite creates:
+
+| Social Map Element | Effect on Agents |
+|---|---|
+| Segments | Each segment becomes one or more agent archetypes with distinct motivations and beliefs |
+| Tensions | Tensions become the objection sets agents carry into every round |
+| Narratives | Agents arrive with a pre-existing belief aligned to a specific narrative |
+| Influence relationships | Agents have influence weights — who they listen to and who they amplify |
+| Contagion points | Agents have triggers that can unlock positive behavior when those conditions appear |
+| Friction points | Agents have blocking conditions that activate when friction goes unaddressed |
+
+## Example: Social Map Excerpt (Demo Case)
+
+The following is an excerpt from `01_social_map.md` in the Colombia online education demo case. It shows how the segment table and narrative section are structured in a real simulation.
+
+```markdown
+## Segmentos Iniciales
+
+| Segmento              | Motivacion                         | Objecion               | Canal           | Peso estimado |
+|-----------------------|------------------------------------|------------------------|-----------------|---------------|
+| Profesional presionado| empleabilidad y ahorro de tiempo   | onboarding lento       | LinkedIn/Search | medio         |
+| Investigador silencioso| aprender antes de entregar datos  | formularios tempranos  | SEO/YouTube     | alto          |
+| Esceptico informado   | evitar promesas falsas             | certificado generico   | LinkedIn/reviews| medio         |
+| Aspiracional selectivo| senal de progreso                  | marca poco prestigiosa | Instagram/LinkedIn| medio       |
+| Decisor financiero personal | controlar gasto              | ROI incierto           | WhatsApp/Search | medio         |
+
+## Narrativas
+
+- Favorable: "No es solo certificado; es evidencia de habilidad."
+- Neutral: "Puede servir si es corto y aplicable."
+- Critica: "Los certificados online no pesan si no hay experiencia."
+- Competidora: "Una plataforma reconocida tiene mas senal."
+
+## Tensiones
+
+- Funcional: habilidad real vs diploma decorativo.
+- Emocional: esperanza de progreso vs miedo a ser enganado.
+- Economica: inversion moderada vs alternativas gratis.
+- Cultural: confianza local vs marca generica.
+- Reputacional: prometer empleabilidad puede sonar manipulador.
+
+## Puntos
+
+- Contagio: casos reales de personas contratadas o promovidas.
+- Friccion: falta de tiempo, precio, credibilidad.
+- Malentendido: interpretar certificado como promesa de empleo.
+- Validacion: reclutador o experto mostrando criterios de habilidad.
+```
+
+<Tip>
+  Pay close attention to the **critical** and **competitive** narratives in your social map. These represent the resistance your campaign will encounter, not just from skeptical buyers, but from the market's ambient stories. The most effective campaigns do not ignore those narratives — they answer them directly.
+</Tip>

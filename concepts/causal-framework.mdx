@@ -1,0 +1,134 @@
+---
+title: 'Causal Hypotheses and Prescriptive Decisions'
+sidebarTitle: 'Causal Framework'
+description: 'Understand how SimLab-lite translates simulated patterns into causal hypotheses, prescriptions, and testable A/B experiments.'
+---
+
+After the rounds and interviews are complete, SimLab-lite stops simulating and starts reasoning. The causal framework is where you convert the patterns you observed — who shifted, what blocked, which message gained traction — into structured hypotheses about why those things happened and what to do about them. This is the stage that separates a rigorous simulation from a brainstorm: every prescription connects back to a specific observed mechanism, and every mechanism connects forward to a testable experiment.
+
+## The Epistemic Posture
+
+SimLab-lite is explicit about what its output is and isn't. Simulation produces **hypotheses**, not causal proof. The agents are synthetic. The rounds are narrative. The patterns are plausible, not measured.
+
+Always frame causal claims with appropriate uncertainty language:
+
+| Use this | Not this |
+|---|---|
+| "The simulation suggests…" | "We know that…" |
+| "The probable mechanism is…" | "The reason customers reject X is…" |
+| "Worth validating with an A/B test." | "This will improve conversion." |
+| "Confidence: medium." | "This is a strong finding." |
+| "If we treat [X], it could move [Y]." | "If we treat [X], it will move [Y]." |
+
+This posture isn't defensive caution — it's the thing that makes your prescriptions credible. Teams that present simulation outputs as certainty lose trust when the real-world data comes back different. Teams that present them as disciplined hypotheses earn trust by being right about the testing logic.
+
+## The DAG: Variables That Influence Each Other
+
+The causal map uses a **directed acyclic graph (DAG)** — a visual and textual representation of which variables influence which outcomes through which pathways. You don't need to understand graph theory to use it. Read each arrow as "influences" or "leads to."
+
+SimLab-lite's base DAG models the core pathways in social marketing decisions:
+
+```text
+exposure_to_stimulus  → clarity_of_benefit    → confidence → action_intent
+social_proof          → risk_reduction         → confidence
+price                 → friction               → abandonment
+competitor_comparison → relative_credibility   → preference
+expert_influencer     → legitimacy             → action_intent
+narrative_misunderstanding → distrust          → public_rejection
+```
+
+Each simulation case produces its own DAG — built from the actual patterns your agents showed during rounds and interviews, not from a generic template. The base DAG gives you the structural starting point; the case-specific DAG reflects your particular offer, market, and stimuli.
+
+### DAG Variables
+
+**Treatments** — what you control and can change:
+`message`, `offer`, `price`, `channel`, `social_proof`, `guarantee`, `demo`, `urgency`
+
+**Mediators** — the mechanisms through which treatments affect outcomes:
+`clarity`, `confidence`, `relevance`, `perceived_risk`, `perceived_value`, `cultural_identification`
+
+**Outcomes** — what you ultimately want to move:
+`click`, `lead`, `purchase`, `share`, `recommend`, `question`, `reject`, `criticize`
+
+**Confounders** — variables you don't control that could explain the same outcome:
+`prior_brand_awareness`, `brand_affinity`, `purchasing_power`, `past_experience`, `category`, `news_context`
+
+## Hypothesis Format
+
+Every causal hypothesis follows a standard template that forces you to name the treatment, the outcome, the affected segment, and the mechanism. This structure is what connects the hypothesis to a prescription and an experiment.
+
+```text
+H[N]: If [treatment], it could increase / decrease [outcome]
+      in [segment] because [mechanism].
+
+Simulated evidence:  [Round numbers and/or interview IDs that support this]
+Confounders:         [Variables that could produce the same outcome for other reasons]
+How to validate:     [The real-world test that would confirm or falsify this]
+Confidence:          low / medium / medium-high / high
+```
+
+**Example from the demo case (Online Education):**
+
+```text
+H1: If the message shifts from "certificate" to "verifiable skill evidence,"
+    it could increase qualified leads in the skeptical and professional segments
+    because it reduces the perception of a decorative diploma.
+
+Simulated evidence:  Round 4, Interview A03, Interview A09
+Confounders:         Prior brand reputation, price, category recognition
+How to validate:     A/B landing — certificate claim vs. verifiable project claim
+Confidence:          medium
+```
+
+## Prescription Format
+
+A prescription converts a causal hypothesis into a concrete decision. Every prescription must include all six components — dropping any one of them weakens the link between simulation evidence and real-world action.
+
+| Component | What to write |
+|---|---|
+| **Decision** | What to do — specific enough to execute |
+| **Social reason** | The agent pattern that supports this decision |
+| **Causal reason** | The probable mechanism connecting action to outcome |
+| **Segment / channel** | Who to target and where to reach them |
+| **Risk** | What could go wrong or make this prescription fail |
+| **Experiment** | The A/B test that validates or refutes this in the real world |
+
+<Tip>
+  Always tie each prescription back to a specific simulated observation — a round number, a quote, a narrative shift, or an interview finding. Prescriptions that float free of evidence are indistinguishable from generic marketing advice. The connection to simulation data is what makes them worth testing first.
+</Tip>
+
+## Experiment Format
+
+Experiments are how SimLab-lite closes the loop between hypothesis and real-world validation. Each experiment is designed to test exactly one mechanism from the causal map.
+
+| Field | Description |
+|---|---|
+| `hypothesis_tested` | Which H[N] this experiment validates or falsifies |
+| `segment` | The specific population segment for this test |
+| `variant_a` | The control — your current or baseline version |
+| `variant_b` | The treatment — the change the hypothesis predicts will move the outcome |
+| `channel` | Where the experiment runs |
+| `primary_metric` | The single number that decides the winner |
+| `decision_criterion` | The threshold or rule that tells you what to do with the result |
+| `interpretation_risk` | What could make the result misleading or inconclusive |
+
+SimLab-lite recommends six experiment categories that map to the most common causal pathways in marketing simulations:
+
+1. **Message** — Functional benefit claim vs. social proof
+2. **Offer** — Discount vs. guarantee vs. bonus
+3. **Channel** — LinkedIn vs. Search vs. Meta vs. WhatsApp (based on segment channel habits)
+4. **Landing** — Primary claim vs. evidence-first structure
+5. **Sequence** — Educate first vs. sell direct
+6. **Objection response** — Address certification / price / time / trust concerns directly
+
+## Putting It Together: From Pattern to Prescription to Experiment
+
+The causal framework is a chain, not a checklist. Follow it in order:
+
+1. **Observe a pattern in rounds** — e.g., skeptics consistently reject the stimulus in rounds 1–3 but shift in round 4 when the offer changes.
+2. **Name the mechanism** — What variable moved? Why did it move? Which DAG edge does this activate?
+3. **Write the hypothesis** — Use the `H[N]` template. Name the treatment, outcome, segment, and mechanism.
+4. **Write the prescription** — What decision does this hypothesis justify? For which segment? Via which channel? With what risk?
+5. **Design the experiment** — What A/B test would confirm or falsify this hypothesis in the real world with the shortest feedback loop?
+
+This chain is what makes the war room useful rather than aspirational — every decision on the table has a simulated reason behind it and a real-world test in front of it.

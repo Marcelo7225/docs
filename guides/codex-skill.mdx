@@ -1,0 +1,119 @@
+---
+title: 'Using SimLab-lite as a Codex Local Skill'
+sidebarTitle: 'Codex Skill'
+description: 'Install SimLab-lite as a local Codex skill and run full social marketing simulations with persistent session memory and file output.'
+---
+
+SimLab-lite is designed to run inside Codex as a **local skill** — a named instruction set that Codex reads automatically whenever you invoke it by name. Installing it this way gives you the full simulation engine on demand: persistent case files, structured memory, and every output artifact from brief through executive research report, all in a single conversation.
+
+## What a Codex Skill Is
+
+A Codex skill is a local folder that contains an instruction set and supporting references. When you mention the skill's name in a prompt, Codex reads `SKILL.md` from that folder and follows its workflow without you having to copy-paste anything. SimLab-lite's `SKILL.md` encodes the entire simulation flow — social map, synthetic agents, rounds, interviews, causal hypotheses, prescriptions, and war room — so Codex knows exactly what to do at each stage.
+
+The `agents/openai.yaml` config file registers the skill's interface settings:
+
+| Field | Value |
+|---|---|
+| Display name | `Social Marketing Sim` |
+| Short description | Simulates social markets and executive marketing reports |
+| Default prompt | `Simulemos socialmente esta campaña de marketing y cerremos con decisiones, experimentos e informe ejecutivo.` |
+
+<Note>
+  Codex reads `SKILL.md` as the entry point and fetches the `references/` files on demand as the simulation progresses. You do not need to open any of them manually.
+</Note>
+
+## Install the Skill
+
+<Steps>
+  <Step title="Navigate to your Codex skills folder">
+    Open a terminal and move to the directory where Codex looks for local skills.
+
+    ```bash
+    cd ~/.codex/skills
+    ```
+  </Step>
+
+  <Step title="Clone SimLab-lite into the skills folder">
+    Clone the repository under the name `social-marketing-sim`. This name becomes the handle you use in your prompts.
+
+    ```bash
+    git clone https://github.com/Marcelo7225/SimLab-lite.git social-marketing-sim
+    ```
+
+    After cloning, the folder structure under `~/.codex/skills/social-marketing-sim/` includes `SKILL.md`, the `references/` directory, `agents/openai.yaml`, `assets/`, and the `scripts/` helpers.
+  </Step>
+
+  <Step title="Verify the installation">
+    Confirm that the bundled demo case passes validation before starting your first real session.
+
+    ```bash
+    python ~/.codex/skills/social-marketing-sim/scripts/validate_case.py \
+      ~/.codex/skills/social-marketing-sim/assets/demo_case --json
+    ```
+
+    You should see `"status": "complete"` and `"completion_score": 100`. If you do, the skill is ready to use.
+  </Step>
+</Steps>
+
+## Invoke the Skill
+
+Open Codex and reference the skill by name in your prompt. Codex will locate `social-marketing-sim/SKILL.md`, read the full workflow, and begin the simulation in structured stages.
+
+**Example invocation prompt:**
+
+```
+Use social-marketing-sim.
+Simulate a marketing campaign for a new B2B offer.
+I want 20 agents, 5 rounds, interviews, causal map, decisions and experiments.
+Include executive research report for client.
+```
+
+Codex will confirm the objective, then step through each phase: brief, social map, agent creation, simulation rounds, interviews, causal hypotheses, prescriptions, experiments, war room, and — when you request it — the executive research report.
+
+## Create a Case with Local Memory
+
+For sessions that should persist across conversations, initialize a local case folder before you start. The `create_case.py` script scaffolds all 11 required files as empty templates, ready for the simulation engine to populate.
+
+```bash
+python scripts/create_case.py <case-name> --root cases --agents 18
+```
+
+Replace `<case-name>` with a descriptive slug for your campaign (e.g., `b2b-saas-launch`). The `--agents 18` flag sets the default agent count; adjust it between 15 and 30 as needed.
+
+The script creates this structure:
+
+```text
+cases/<case-name>/
+  00_brief.md
+  01_social_map.md
+  02_agents.json
+  03_rounds.jsonl
+  04_interviews.md
+  05_causal_map.md
+  06_prescriptions.md
+  07_experiments.md
+  08_war_room_final.md
+  09_research_report.md
+  CASE_INDEX.md
+  session.json
+  memory/
+    facts.json
+    assumptions.json
+    unresolved_questions.json
+    decisions.jsonl
+    checkpoints.jsonl
+```
+
+## Validate a Completed Case
+
+Once your simulation is done, run the validator to confirm every required artifact is present and structurally complete.
+
+```bash
+python scripts/validate_case.py cases/<case-name> --json
+```
+
+A complete case returns `"status": "complete"` and `"completion_score": 100`. If any file is missing or malformed, the validator lists exactly what needs to be fixed before you can call the case done.
+
+<Tip>
+  Never declare a simulation complete until `validate_case.py` passes. The validator is the shared definition of "done" between you and the engine.
+</Tip>

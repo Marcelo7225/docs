@@ -1,0 +1,98 @@
+---
+title: 'Recalibrating Your Simulation with Real-World Data'
+sidebarTitle: 'Recalibration'
+description: 'Learn how to feed real market data back into SimLab-lite to update agent confidence, adjust hypotheses, and plan the next simulation round.'
+---
+
+A simulation is only as valuable as its connection to reality. Recalibration is the mechanism that closes that loop: you bring back data from the real world — campaign results, A/B test outcomes, customer interviews, competitive intelligence — and SimLab-lite updates its agents, adjusts hypothesis confidence, and proposes what to test or simulate next. The engine gets sharper each time you feed it real signal.
+
+<Tip>
+  Recalibration is the bridge between simulation and real-world learning. Every round of real data you feed back in makes the next simulation more grounded and the resulting decisions more defensible. Think of it less as a correction and more as the natural cadence of a learning system.
+</Tip>
+
+## What Recalibration Is
+
+Recalibration is the act of incorporating new, real-world observations into an active simulation case. Rather than starting a fresh simulation from scratch, you update the existing case — adjusting which hypotheses gained or lost confidence, recording what actually happened versus what was predicted, and deciding whether to run a new simulation round or design a new experiment. Nothing from the original simulation is discarded; contradicted findings become learning artifacts.
+
+## When to Use It
+
+Trigger a recalibration when any of the following occur:
+
+- You have run a real A/B test and the results are in.
+- Early campaign data shows patterns that confirm or contradict the simulation's predictions.
+- New competitive information changes the context (a competitor launched, pricing shifted, a public conversation emerged).
+- A sales or customer success team surfaces objections that were not represented in the agent bank.
+- A previous experiment's results arrive and you want to decide what to run next.
+
+## How to Trigger Recalibration
+
+Use the `/recalibrar` command during an active session, or frame your message naturally:
+
+```
+/recalibrar
+```
+
+Or:
+
+```
+Incorporate this new data: [paste your data here]
+```
+
+Both approaches tell the engine to enter recalibration mode and process the incoming information against the current case state.
+
+## What the Engine Does
+
+When you trigger recalibration, SimLab-lite works through five steps in sequence:
+
+<Steps>
+  <Step title="Record new data as facts, not assumptions">
+    Real-world observations enter the case as **facts** in `memory/facts.json`. They are not treated as model-generated inferences or assumptions — they carry higher epistemic weight and cannot be overridden by simulated patterns.
+  </Step>
+
+  <Step title="Compare against simulated patterns">
+    The engine revisits `03_rounds.jsonl`, `04_interviews.md`, and `05_causal_map.md` to identify where the new data agrees, partially agrees, or contradicts what the simulation predicted. Each point of contact is logged.
+  </Step>
+
+  <Step title="Adjust hypothesis confidence levels">
+    Each causal hypothesis in `05_causal_map.md` carries a confidence level. New data that confirms a hypothesis raises its confidence; data that contradicts it lowers the confidence and marks the hypothesis as challenged. The hypothesis is not deleted — it is annotated.
+  </Step>
+
+  <Step title="Keep contradicted findings as learning">
+    Findings the real world contradicts are moved to `memory/assumptions.json` with a `contradicted_by` annotation. They stay in the case record permanently. A simulation that was wrong in a specific, documented way is more useful than one that quietly forgets its predictions.
+  </Step>
+
+  <Step title="Propose a new round or experiment">
+    Based on what was confirmed and what was contradicted, the engine proposes either a new simulation round (to explore the updated hypothesis space) or a specific new A/B experiment (to resolve the most important remaining uncertainty). The proposal is appended to `memory/decisions.jsonl` and `memory/checkpoints.jsonl`.
+  </Step>
+</Steps>
+
+## The Core Principle
+
+**Real data always overrides simulated observations.** The simulation's value is not in predicting the market — it is in structuring what to look for, which hypotheses to test first, and how to interpret results when they arrive. Once real evidence exists, it takes precedence over every simulated inference.
+
+## Memory Files That Track Recalibration
+
+Recalibration history is stored across four files in the `memory/` folder of your case:
+
+| File | What it tracks |
+|---|---|
+| `memory/facts.json` | Real-world observations recorded as confirmed facts |
+| `memory/assumptions.json` | Original assumptions, including those later contradicted by data |
+| `memory/decisions.jsonl` | Decisions made during and after recalibration, in sequence |
+| `memory/checkpoints.jsonl` | Stage-level snapshots, including pre- and post-recalibration states |
+
+Together these files give you a full audit trail of how your thinking evolved from the original simulation through each recalibration cycle.
+
+## Example
+
+You ran Experiment 1 from the demo case — certificate message versus verifiable project message — and collected the following result:
+
+```
+We ran the LinkedIn message test and saw 12% CTR for the
+"verifiable project" variant vs. 8% baseline for the
+"certificate" variant. Recalibrate.
+```
+
+SimLab-lite records `CTR: 12% (project variant) vs 8% (certificate variant)` as a confirmed fact, raises the confidence of **H1** (the hypothesis that repositioning to verifiable project increases qualified leads), and proposes scaling the project-variant message to Google Search while running Experiment 2 (recruiter video) in parallel on LinkedIn.
+
+The session now has a tighter, more confident causal map — and the next simulation round, if you choose to run one, will reflect what the market actually told you.

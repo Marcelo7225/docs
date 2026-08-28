@@ -1,0 +1,118 @@
+---
+title: "Case File Structure and Session Memory"
+sidebarTitle: "Case Structure"
+description: "Learn how SimLab-lite organizes simulation data in local case folders, including all file types and the session memory layer."
+---
+
+A case folder is a self-contained local directory that holds every artifact produced during one simulation campaign — the brief, the agent population, round logs, interview transcripts, the causal map, prescriptions, experiments, the war room synthesis, and the research report. Nothing leaves your machine unless you choose to share it. Create a case folder when you want persistent session memory across multiple conversations, when you're delivering a complete simulation to a client or team, or any time you need the full chain of artifacts that `validate_case.py` checks for completeness.
+
+<Note>
+  Case files are local session memory — they are not synced to any server, cloud service, or SimLab-lite backend. They persist only on your local filesystem. Back them up manually if they matter to you.
+</Note>
+
+## Creating a Case Folder
+
+Use `create_case.py` to scaffold a new case in one command:
+
+```bash
+python scripts/create_case.py my-campaign --root cases --agents 18
+```
+
+This creates the full folder structure below, copies all template files, and initializes `session.json` and the memory layer. See the [Scripts reference](/reference/scripts) for the full argument list.
+
+## Folder Structure
+
+```text
+cases/my-campaign/
+  00_brief.md
+  01_social_map.md
+  02_agents.json
+  03_rounds.jsonl
+  04_interviews.md
+  05_causal_map.md
+  06_prescriptions.md
+  07_experiments.md
+  08_war_room_final.md
+  09_research_report.md
+  CASE_INDEX.md
+  session.json
+  memory/
+    facts.json
+    assumptions.json
+    unresolved_questions.json
+    decisions.jsonl
+    checkpoints.jsonl
+```
+
+## Case Files
+
+Each file maps to a specific simulation stage. The table below describes what goes into each one and when it gets written.
+
+| File | Stage | Contents |
+|------|-------|----------|
+| `00_brief.md` | Brief | Normalized campaign brief: decision, stimulus, audience, market, channels, constraints, evidence, objections, and declared assumptions. |
+| `01_social_map.md` | Social Map | Actor groups, segments, influence relationships, dominant narratives, social tensions, and contagion or friction points. |
+| `02_agents.json` | Agents | JSON object with an `agents` array. Each agent record includes ID, name, archetype, disposition, motivations, objections, influence score, channel preferences, baseline belief, and activation trigger. |
+| `03_rounds.jsonl` | Simulation Rounds | One JSON line per round. Each line captures the stimulus applied, agent reactions by disposition group, emergent patterns, narrative shifts, key objections surfaced, and sentiment movement. |
+| `04_interviews.md` | Interviews | One `###` section per agent interview. Each section includes the agent profile, Q&A transcript, key insight extracted, and what the agent said would be needed to change their position. |
+| `05_causal_map.md` | Causal Hypotheses | One `###` section per hypothesis. Each follows the format *"If X, it could move Y because Z"* with evidence, affected segments, confounders, validation signals, and confidence level. |
+| `06_prescriptions.md` | Prescriptions | One `###` section per decision. Each includes recommended action, social rationale, causal rationale, target segment and channel, risk level, and linked experiment. |
+| `07_experiments.md` | Experiments | One `## Experimento` section per experiment. Each includes hypothesis, segment, A/B variants, channel, primary metric, secondary metric, decision threshold, and interpretation risk. |
+| `08_war_room_final.md` | War Room | Final strategic synthesis with 9 sections: social reading, emergent narratives, causal summary, priority segments, recommended decisions, experiments, risks, monitoring signals, and next round recommendation. |
+| `09_research_report.md` | Research Report | Executive-facing report with at least 10 `## ` sections explaining what was done, how the simulation worked, what agents participated, what rounds revealed, interview insights, causal hypotheses, prescriptions, experiments, and implications for the client. |
+| `CASE_INDEX.md` | All stages | Running index of the case: current stage, active assumptions, and next recommended action. Updated throughout the session. |
+| `session.json` | Session | Session metadata: `session_id`, `case_name`, `case_slug`, `created_at`, `updated_at`, `status`, `current_stage`, `completed_stages`, `target_agent_count`, `simulation_round_count`, `interview_count`, and `completion_score`. |
+
+## Session Memory Layer
+
+The `memory/` subfolder holds the structured memory that persists across conversations. These five files allow SimLab-lite to maintain continuity between sessions — knowing what's confirmed, what's assumed, what's still open, and what decisions have been made.
+
+### `facts.json`
+
+Confirmed real-world data points — evidence you've introduced or real campaign results you've fed back via `/recalibrar`. Facts are never treated as assumptions. Each fact is recorded with its source and timestamp so the simulation always knows the difference between what it inferred and what you observed.
+
+### `assumptions.json`
+
+Declared assumptions the simulation is operating on. When SimLab-lite can't confirm a fact, it declares an assumption rather than blocking progress. Assumptions are explicit, reviewable, and can be upgraded to facts when you bring in real data.
+
+### `unresolved_questions.json`
+
+Open questions that surfaced during the simulation and haven't been answered. These are flagged for follow-up — in a real-world campaign, they often point to the most valuable things to go measure.
+
+### `decisions.jsonl`
+
+An append-only log of every prescriptive decision made during the simulation. Each line is a JSON record capturing the decision, its causal basis, its risk level, and the experiment linked to it. Records are never deleted — the full decision history is always preserved.
+
+### `checkpoints.jsonl`
+
+An append-only log of checkpoint records (see [Checkpoints](#checkpoints) below). Each checkpoint is a non-blocking decision recorded at a key moment in the workflow.
+
+## Checkpoints
+
+SimLab-lite uses eight non-blocking checkpoints throughout the simulation workflow. Checkpoints are not gates — they don't pause the simulation or require your approval before continuing. They are recorded decisions that document what happened at each critical transition point, using a default action when you haven't specified otherwise.
+
+| CP-ID | Moment | Default Action |
+|-------|--------|----------------|
+| CP-00 | Session start | Create a new session |
+| CP-01 | Brief normalized | Continue with declared assumptions |
+| CP-02 | Population ready | Continue with v1 agents |
+| CP-03 | Before simulation rounds | Use inferred stimulus |
+| CP-04 | After round 3 | Continue to further rounds |
+| CP-05 | Before interviews | Interview extreme profiles |
+| CP-06 | Before prescription | Apply medium risk tolerance |
+| CP-07 | Closing | Close if all completion criteria are met |
+
+Each checkpoint is stored as a JSON line in `memory/checkpoints.jsonl`:
+
+```json
+{
+  "checkpoint_id": "CP-04",
+  "stage": "round_simulation",
+  "blocking": false,
+  "default_action": "continue",
+  "decision_taken": "default",
+  "timestamp": "2025-01-15T14:32:00Z"
+}
+```
+
+You can override the default action at any checkpoint by stating your preference explicitly — for example, *"After round 3, pause and show me the patterns before continuing"* — and SimLab-lite will record your decision instead of the default.

@@ -1,0 +1,134 @@
+---
+title: 'Simulation Rounds: How Social Reactions Unfold'
+sidebarTitle: 'Rounds'
+description: 'Learn how SimLab-lite runs multi-round social reaction simulations and what each round captures about your market.'
+---
+
+A simulation round is a single step in which agents encounter a specific stimulus and react to it. Rounds are how SimLab-lite turns a static population of profiles into a dynamic social process — each round advances the narrative, surfaces new friction, and shows you which agents shifted, which blocked, and which amplified. By the end of three to five rounds, you have a structured record of how your offer travels (or stalls) through your synthetic market.
+
+## What a Round Is
+
+Each round presents the agent population with a **stimulus** — a specific message, social comparison, objection, adjusted offer, or proposed sequence — and asks every agent to react from its own motivational and behavioral profile. The simulation records what changed, what didn't, and why.
+
+Rounds are not a poll. They are a structured narrative observation: the simulation surfaces plausible behaviors based on agent profiles and tracks how those behaviors accumulate into patterns. They feed the causal analysis that follows.
+
+<Note>
+  Rounds are not statistical — SimLab-lite does not compute probabilities or run regressions. Each round is a structured narrative record of agent reactions that feeds the causal hypothesis stage. Treat round output as qualitative evidence, not quantitative data.
+</Note>
+
+## The Five Canonical Round Types
+
+SimLab-lite uses five standard round types that match how social reactions actually unfold when a new offer enters a market:
+
+| Round | Type | What it tests |
+|---|---|---|
+| 1 | **Initial Exposure** | How the agent population first encounters the base message or offer stimulus |
+| 2 | **Social Comparison** | How agents react when they compare your offer to alternatives, competitors, or substitutes |
+| 3 | **Objections and Friction** | What explicit objections surface — price, time, credibility, promise, complexity |
+| 4 | **Message / Offer Adjustment** | How the population responds when you modify the stimulus based on observed friction |
+| 5 | **Simulated Outcome** | The probable behavioral result across segments — who adopts, who stalls, who rejects, who amplifies |
+
+You can run as few as three rounds and still get a valid causal map. Five rounds give you a richer picture of how adjustments affect the narrative and which friction points are structural versus superficial.
+
+## What Each Round Records
+
+Every round produces the following fields per agent reaction and for the round as a whole:
+
+| Field | Description |
+|---|---|
+| `round_number` | Sequential round identifier |
+| `stimulus` | The specific input agents are reacting to |
+| `agent_reactions` | Per-agent records: reaction type, reason, plausible quote, behavioral signal, confidence |
+| `emergent_patterns` | Cross-agent observations — what narrative or dynamic is consolidating |
+| `narrative_shift` | The dominant story movement across the population this round |
+| `assumptions_changed` | Any brief assumptions revised by this round's evidence |
+| `causal_mechanisms_tested` | Which DAG edges this round's reactions bear on |
+
+### Per-Agent Reaction Fields
+
+Each agent reaction inside a round includes:
+
+- **`reaction`** — The reaction type: `interest`, `doubt`, `conditional`, `criticism`, `indifference`, `shift`
+- **`reason`** — Why this agent reacted this way, grounded in its profile
+- **`quote`** — A plausible verbatim statement this agent might make (useful for copy testing)
+- **`behavioral_signal`** — The action this reaction maps to: `click to landing`, `reads reviews`, `negative comment`, `shares with peer`, etc.
+- **`confidence`** — How strongly the agent holds this reaction: `low`, `medium`, `high`
+
+## How Rounds Evolve
+
+Rounds are cumulative. Each round carries forward the narrative state from the previous one:
+
+- **Who shifted** — Agents that changed reaction type between rounds, and what caused the shift
+- **Who blocked** — Agents whose friction deepened or became vocal across rounds
+- **What narrative gained strength** — A recurring theme across multiple agent reactions (e.g., "proof of real skill matters more than credentials")
+- **What friction persisted** — Objections that multiple rounds and stimulus adjustments failed to resolve
+
+Watching evolution across rounds is where SimLab-lite generates its most actionable insights. A blocker that stays unmoved across all five rounds points to a structural risk; a skeptic that shifts in round 4 after a stimulus adjustment points to a precise prescription.
+
+## Round Format
+
+Rounds are stored as JSONL — one JSON object per line in `03_rounds.jsonl`. This format keeps rounds lightweight, appendable, and easy to parse.
+
+Below is a real record from the demo case (Round 1, Online Education stimulus):
+
+```json
+{
+  "round": 1,
+  "stimulus": "Base message focused on certificate for employability.",
+  "agent_reactions": [
+    {
+      "agent_id": "A01",
+      "reaction": "interest",
+      "reason": "sees utility if it saves time",
+      "quote": "If they show me I come out with something demonstrable, I'll look at it.",
+      "behavioral_signal": "click to landing",
+      "confidence": "medium"
+    },
+    {
+      "agent_id": "A03",
+      "reaction": "doubt",
+      "reason": "rejects decorative certificates",
+      "quote": "A certificate is not the same as a skill.",
+      "behavioral_signal": "reads proof before acting",
+      "confidence": "high"
+    },
+    {
+      "agent_id": "A09",
+      "reaction": "conditional",
+      "reason": "would only recommend if there is substance",
+      "quote": "I would show the final project, not the diploma.",
+      "behavioral_signal": "might share if there is a technical case",
+      "confidence": "medium"
+    },
+    {
+      "agent_id": "A18",
+      "reaction": "criticism",
+      "reason": "detects inflated promise",
+      "quote": "Another brand selling easy employability.",
+      "behavioral_signal": "negative comment",
+      "confidence": "medium"
+    }
+  ],
+  "emergent_patterns": [
+    "Initial interest, but isolated certificate generates suspicion."
+  ],
+  "narrative_shift": "Initial interest, but isolated certificate generates suspicion.",
+  "assumptions_changed": [],
+  "causal_mechanisms_tested": [
+    "social_proof -> confidence",
+    "skill_clarity -> intent",
+    "excessive_promise -> distrust"
+  ],
+  "notes": "Synthetic round to validate simulation flow."
+}
+```
+
+## Minimum Rounds Requirement
+
+| Scenario | Minimum | Ideal |
+|---|---|---|
+| Quick hypothesis exploration | 3 rounds | 3 rounds |
+| Full simulation with prescriptions | 3 rounds | 5 rounds |
+| Client-facing research report | 5 rounds | 5 rounds |
+
+Running fewer than three rounds leaves the causal map without enough narrative movement to distinguish structural friction from surface-level noise.

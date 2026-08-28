@@ -1,0 +1,122 @@
+---
+title: 'Generating a Client-Ready Executive Research Report'
+sidebarTitle: 'Research Report'
+description: 'Use the Research Report Strategist to turn your simulation into a professional executive research report for clients or leadership.'
+---
+
+When your simulation is complete and the results need to reach a client, an executive team, or a consulting audience, SimLab-lite activates its Research Report Strategist — a dedicated mode that converts all your simulation artifacts into a structured, client-ready executive document. The Strategist does not simulate anything new or invent findings. Its job is to explain, with clarity and professional precision, what was done, what was observed, and what decisions follow.
+
+## What the Research Report Strategist Does
+
+The Research Report Strategist reads the full chain of simulation artifacts — `00_brief.md` through `08_war_room_final.md` — and translates them into a document a decision-maker can read without any technical knowledge of how the simulation engine works. Every finding in the report traces back to a specific artifact: a round, an interview, a causal hypothesis, or a prescription. Nothing appears without internal evidence.
+
+The Strategist enforces a strict separation between five types of content:
+
+| Type | Definition |
+|---|---|
+| **Simulated observation** | What appeared in agents, rounds, or interviews |
+| **Inference** | A reasonable interpretation of those observations |
+| **Causal hypothesis** | A proposed cause-and-effect relationship to validate |
+| **Prescription** | An action recommended based on the hypothesis |
+| **Pending validation** | The real-world test that would confirm or refute the prescription |
+
+This separation protects your credibility. The report sells the value of the work without overstating its certainty.
+
+## When to Use It
+
+Generate the research report when:
+
+- The simulation output needs to be **presented to a client** as a consulting deliverable
+- You need to share findings with an **executive team** that was not involved in the simulation
+- The brief explicitly framed the case as a **client presentation** or **research engagement**
+
+## How to Trigger It
+
+Activate the Research Report Strategist in any of these ways:
+
+- Add `"include executive research report for client"` to any prompt after the simulation is complete
+- Say `"generate research report"` or `"write the research report"`
+- Include `"the case is for client presentation"` anywhere in your original brief or in a follow-up message
+
+SimLab-lite will produce `09_research_report.md` and confirm the output path.
+
+## The 14 Sections of the Report
+
+The report follows a fixed structure in this order. You may request a different sequence if your client has a preferred format.
+
+<Steps>
+  <Step title="1. Executive Summary">
+    One page that tells the decision-maker what was simulated, what business decision it informed, what was discovered, what the primary recommendation is, what risk to watch, and which experiment to run first. The reader should understand the value before reading any further.
+  </Step>
+  <Step title="2. What Was Done">
+    The objective and scope of the simulation in plain language — what offer or campaign was evaluated, who the simulated audience was, what decision the simulation informed, and what the simulation explicitly does not claim to do.
+  </Step>
+  <Step title="3. How the Simulation Worked">
+    A narrative explanation of the full process: from brief to social map to agents to rounds to interviews to causal hypotheses to decisions. Technical terms are defined in context so no prior knowledge is needed.
+  </Step>
+  <Step title="4. The Agents">
+    A table of all agents or agent groups, with their role, primary motivation, primary objection, dominant channel, and function in the simulation's learning. This section explains why each group mattered — not just who they were.
+  </Step>
+  <Step title="5. The Rounds">
+    A round-by-round narrative showing what happened, which agents reacted most strongly, which patterns emerged, and what changed between rounds. This section makes the evolution of the simulation visible.
+  </Step>
+  <Step title="6. The Interviews">
+    Who was interviewed, why they were selected, what key questions were explored, and what insights each interview produced. Simulated quotes are explicitly marked as representative, not real customer statements.
+  </Step>
+  <Step title="7. Key Findings">
+    A numbered list of clear findings, each with supporting evidence from rounds and interviews, the segments affected, the marketing implication, and an explicit confidence level: high, medium, or exploratory.
+  </Step>
+  <Step title="8. Causal Hypotheses">
+    Each hypothesis explained in plain language: what relationship it proposes, why it matters for the business, what mechanism could explain the effect, what the simulation observed, and what real-world result should be measured to validate it.
+  </Step>
+  <Step title="9. Strategic Prescriptions">
+    Actionable recommendations organized into four tiers: Do now / Test this week / Prepare after / Avoid for now. Each prescription includes the supporting finding, the causal mechanism, the target segment, the risk, and the validation method.
+  </Step>
+  <Step title="10. A/B Experiments">
+    Each experiment in executive format: what is being compared, why, what each variant is, which segment and channel it targets, what the primary and secondary metrics are, and what decisions follow from each possible result.
+  </Step>
+  <Step title="11. Implications for the Client">
+    Business value translated directly: how the simulation helps reduce campaign risk, prioritize messages, avoid weak claims, improve lead quality, identify sensitive segments, and accelerate commercial learning.
+  </Step>
+  <Step title="12. Risks, Limits, and Responsible Reading">
+    An honest and elegant statement of what the simulation cannot do. Agents are synthetic. The simulation does not replace real data. Hypotheses require validation. This section builds confidence by demonstrating intellectual rigor, not by hedging.
+  </Step>
+  <Step title="13. Next Steps">
+    A four-part closing sequence: the immediate decision to take, the priority experiment to run, the data to collect, and the criterion for deciding whether to scale, adjust, or stop.
+  </Step>
+  <Step title="14. Evidence Annex">
+    A traceability table that links every finding to its source — specific rounds, interview IDs, causal map entries, and prescription references. No finding in the report is orphaned from its evidence.
+  </Step>
+</Steps>
+
+## Example: Executive Summary Excerpt (Demo Case)
+
+The following is the opening of the Executive Summary from `09_research_report.md` in the Colombia online education demo case.
+
+```markdown
+## 1. Resumen Ejecutivo
+
+Se simulo una campana para una plataforma de educacion online en Colombia,
+dirigida a profesionales de 25 a 40 anos que buscan mejorar su empleabilidad.
+La decision principal era definir que mensaje y que canal priorizar para
+aumentar leads calificados sin deteriorar confianza.
+
+La simulacion encontro una tension clara: el mercado no rechaza la educacion
+online, pero si desconfia del certificado cuando aparece como promesa laboral
+generica. Los agentes respondieron mejor cuando la oferta se presento como
+una forma de demostrar habilidades aplicables mediante un proyecto verificable.
+
+La recomendacion principal es reposicionar el mensaje desde "certificado
+profesional" hacia "proyecto que demuestra habilidad", apoyado por prueba
+social local y autoridad de reclutadores o expertos. El primer experimento
+recomendado compara un claim centrado en certificado contra uno centrado
+en proyecto verificable.
+```
+
+<Note>
+  The research report is written for a decision-maker who needs to understand **value**, not technology. Avoid jargon, never present simulated observations as real market data, and resist the temptation to overstate certainty. A report that earns trust by being honest about its limits is worth more to a client than one that sounds conclusive but cannot be defended under scrutiny.
+</Note>
+
+<Tip>
+  If your client will present the report to a board or investment committee, ask SimLab-lite to generate the report with an emphasis on the Implications for the Client and Next Steps sections — those are the sections non-technical audiences read most carefully and remember longest.
+</Tip>

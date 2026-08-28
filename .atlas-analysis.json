@@ -1,0 +1,95 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "SimLab-lite",
+  "projectDescription": "A conversational social marketing simulation engine that turns a marketing brief into structured synthetic-agent simulations, causal hypotheses, strategic decisions, and client-ready executive research reports — designed to run inside Codex, ChatGPT Code, or Claude.",
+  "theme": "luma",
+  "primaryColor": "#4F46E5",
+  "lightColor": "#EEF2FF",
+  "darkColor": "#1E1B4B",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/simulation-overview",
+              "concepts/agents",
+              "concepts/rounds",
+              "concepts/causal-framework"
+            ]
+          },
+          {
+            "group": "Workflow",
+            "pages": [
+              "workflow/brief",
+              "workflow/social-map",
+              "workflow/simulation",
+              "workflow/interviews",
+              "workflow/war-room",
+              "workflow/research-report"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/codex-skill",
+              "guides/chatgpt-claude",
+              "guides/demo-case",
+              "guides/recalibration"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/agent-bank",
+              "reference/commands",
+              "reference/scripts",
+              "reference/case-structure"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Conversational social simulation with 15–30 synthetic marketing agents",
+    "Multi-round social reaction simulation (exposure, friction, contagion, reconsideration)",
+    "Structured causal hypothesis mapping from simulated patterns",
+    "Prescriptive decisions tied to simulated evidence and causal mechanisms",
+    "A/B experiment design grounded in causal hypotheses",
+    "Strategic war room synthesis with prioritized decisions and monitoring signals",
+    "Research Report Strategist for client-facing executive research reports",
+    "Local session memory with structured case files",
+    "24-archetype agent bank for balanced population design",
+    "Case validation via CLI scripts"
+  ],
+  "publicApiSurface": [
+    "python scripts/create_case.py <case-name> --root <path> --agents <count>",
+    "python scripts/validate_case.py <case-dir> --json",
+    "python scripts/write_demo_case.py",
+    "/brief — normalize or correct the brief",
+    "/mapa-social — build social actors and tensions",
+    "/agentes — create or adjust agents",
+    "/simular — run simulation rounds",
+    "/entrevistar — interview agents",
+    "/causal — generate causal hypotheses",
+    "/prescribir — generate decisions",
+    "/experimentos — generate experiments",
+    "/war-room — close with executive synthesis",
+    "/recalibrar — incorporate new data and adjust agents/hypotheses",
+    "SKILL.md — Codex skill instruction file",
+    "agents/openai.yaml — OpenAI/Codex agent configuration",
+    "assets/templates/ — session case file templates",
+    "assets/demo_case/ — complete validated demo case"
+  ]
+}

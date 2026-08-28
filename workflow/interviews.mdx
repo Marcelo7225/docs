@@ -1,0 +1,123 @@
+---
+title: 'Interviewing Key Agents After Simulation'
+sidebarTitle: 'Interviews'
+description: 'Use SimLab-lite to interview promoters, skeptics, blockers, and influencers and uncover the reasoning behind their simulation behavior.'
+---
+
+Round summaries tell you what happened. Interviews tell you why. After your simulation rounds complete, you can interrogate specific agents directly — asking them what changed their mind, what would it take to move them, what they would say publicly, and what evidence they actually need. This is where the causal machinery behind agent behavior becomes visible, and where the most actionable insights for your campaign strategy emerge.
+
+## What Interviews Do
+
+Interviews go deeper than the pattern-level output of rounds. They let you ask a specific agent a specific question and get a structured response that reveals:
+
+- The **mechanism** behind their behavior (not just the behavior itself)
+- The **evidence or signal** that would unlock a different response
+- The **exact language** that sounds credible or suspicious to them
+- The **comparison** they are running internally against competitors or substitutes
+
+Each interview produces a key quote and an interpreted insight that connects directly to a causal hypothesis. These insights feed `05_causal_map.md` — every insight should be traceable to an emerging pattern from your simulation rounds.
+
+## How to Trigger Interviews
+
+Start an interview session in either of these ways:
+
+- **Use the `/entrevistar` command** — optionally specify an agent ID (for example, `/entrevistar A03`) or let SimLab-lite select the recommended set automatically.
+- **Use natural language** — for example, *"interview agent A18"*, *"talk to the blocker"*, or *"run the full interview set"*.
+
+Interview output lives in `04_interviews.md`, structured with one section per agent.
+
+## The Minimum Interview Set
+
+SimLab-lite recommends interviewing at least **seven agents** after every simulation. The composition is deliberate:
+
+<CardGroup cols={2}>
+  <Card title="2 Promoters" icon="thumbs-up">
+    Agents who moved toward adoption. Understand what triggered their conversion so you can engineer that trigger intentionally in your campaign.
+  </Card>
+  <Card title="2 Skeptics" icon="circle-question">
+    Agents who remained uncertain. They represent the tipping-point audience — the ones your campaign most needs to move and has the best realistic chance of reaching.
+  </Card>
+  <Card title="1 Blocker" icon="ban">
+    The agent who hardened into resistance or actively opposed the stimulus. Blockers reveal the reputational and rhetorical risks of your current message.
+  </Card>
+  <Card title="1 Influencer" icon="bullhorn">
+    An agent with high social reach or authority. Their endorsement or skepticism has outsized downstream effects on other agents' belief states.
+  </Card>
+  <Card title="1 Ambiguous Agent" icon="shuffle">
+    An agent whose behavior was inconsistent or hard to categorize. Ambiguous agents reveal the tipping point — the exact conditions under which someone moves from undecided to committed.
+  </Card>
+</CardGroup>
+
+<Note>
+  Extremes reveal the mechanism; ambiguous agents reveal the tipping point. Do not skip the ambiguous profile. Campaigns that only study promoters and blockers miss the most actionable part of the audience — the people who could go either way depending on how you message.
+</Note>
+
+## What the Output Includes
+
+Each interview entry in `04_interviews.md` contains:
+
+| Field | What It Records |
+|---|---|
+| `agent_id` | The agent identifier |
+| `segmento` | The segment this agent represents |
+| `pregunta` | The question asked in the interview |
+| `respuesta` | The agent's simulated answer |
+| `interpretacion` | The strategic insight derived from the response |
+| `pista_causal` | The causal pathway suggested (e.g., `claridad_de_esfuerzo -> menor_friccion -> lead`) |
+| `confianza` | Confidence level of the insight: `alta`, `media`, or exploratoria |
+
+## Sample Interview Excerpt (Demo Case)
+
+The following excerpts are from `04_interviews.md` in the Colombia online education demo case.
+
+```markdown
+### INT-01 A01
+- agent_id: A01
+- segmento: Profesional presionado
+- pregunta: Que te haria dejar tus datos?
+- respuesta: "Un ejemplo claro de proyecto final y cuanto tiempo real me toma."
+- interpretacion: La claridad operativa desbloquea accion.
+- pista_causal: claridad_de_esfuerzo -> menor_friccion -> lead.
+- confianza: media
+
+### INT-03 A03
+- agent_id: A03
+- segmento: Esceptico informado
+- pregunta: Que te frena?
+- respuesta: "Que vendan certificado como si fuera empleo."
+- interpretacion: El claim de empleabilidad debe matizarse.
+- pista_causal: promesa_excesiva -> desconfianza -> rechazo.
+- confianza: alta
+
+### INT-06 A09
+- agent_id: A09
+- segmento: Influenciador experto
+- pregunta: Que recomendarias?
+- respuesta: "Mostrar rubrica, proyecto final y criterio de reclutadores."
+- interpretacion: Autoridad tecnica puede legitimar.
+- pista_causal: autoridad_experta -> credibilidad -> intencion.
+- confianza: alta
+
+### INT-08 A02
+- agent_id: A02
+- segmento: Investigador silencioso
+- pregunta: Cuando darias tus datos?
+- respuesta: "Despues de leer temario, ver resultados y comparar precio."
+- interpretacion: Landing abierta antes de captura mejora confianza.
+- pista_causal: informacion_sin_presion -> confianza -> lead.
+- confianza: media
+```
+
+## How Interview Insights Feed the Causal Map
+
+Each `pista_causal` entry is a candidate for a formal causal hypothesis in `05_causal_map.md`. When you have collected all interviews, look for the patterns:
+
+- Which causal pathways appear in multiple interviews? → High confidence hypothesis
+- Which pathways only appear in one extreme agent? → Exploratory hypothesis
+- Which pathways contradict each other across segments? → Document as a confound
+
+The [Causal Map and Prescriptions](/workflow/war-room) stage formalizes these into testable hypotheses with explicit confidence levels and real-world validation signals.
+
+<Tip>
+  Ask your blockers what they would **say publicly** — not just what stops them from buying. A blocker who would stay silent is a contained risk. A blocker who would post a critical comment or warn their network is a reputational threat your experiments need to address before you scale.
+</Tip>

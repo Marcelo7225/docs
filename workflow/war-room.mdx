@@ -1,0 +1,111 @@
+---
+title: 'The War Room: Strategic Synthesis and Decisions'
+sidebarTitle: 'War Room'
+description: 'Close your SimLab-lite simulation with a structured war room synthesis that surfaces strategic decisions, experiments, risks, and monitoring signals.'
+---
+
+The war room is where everything the simulation discovered becomes a decision. It is the final stage of every complete simulation — a structured synthesis that transforms rounds of agent behavior, interview insights, causal hypotheses, and prescriptions into a set of actionable choices your team can act on immediately. The war room is not a summary of what happened. It is a living document that tells you what to do, why, and what to watch for.
+
+## How to Trigger the War Room
+
+Run `/war-room` at any point after your rounds, interviews, causal map, and prescriptions are complete. SimLab-lite will check that all prior stages exist and then produce `08_war_room_final.md`.
+
+<Warning>
+  A simulation is only **complete** when the war room exists and all prior stages are in place. The completeness chain is: **brief → assumptions → social map → agents → rounds → interviews → causality → prescriptions → experiments → war room**. SimLab-lite will flag any missing stage before declaring the simulation closed.
+</Warning>
+
+## The Nine Sections of `08_war_room_final.md`
+
+<AccordionGroup>
+  <Accordion title="1. Social Reading" icon="binoculars">
+    A plain-language summary of what the market simulation revealed about the current social state — the dominant tensions, the narratives in play, and the primary driver of buying resistance or openness.
+  </Accordion>
+  <Accordion title="2. Emerging Narratives" icon="comments">
+    The four narrative positions observed in the simulation: favorable, conditional, critical, and competitive. Each one reflects a story that is circulating in your market and that your campaign must navigate.
+  </Accordion>
+  <Accordion title="3. Causal Hypotheses" icon="diagram-project">
+    The shortlist of the most important cause-and-effect relationships the simulation surfaced — for example, whether a verified portfolio increases trust more than an isolated certificate. These point directly to experiment design.
+  </Accordion>
+  <Accordion title="4. Priority Segments" icon="chart-pie">
+    The segments your campaign should concentrate on first. The war room explicitly names which segments to prioritize and — equally important — which ones to deprioritize to protect lead quality.
+  </Accordion>
+  <Accordion title="5. Recommended Decisions" icon="check-square">
+    The core strategic actions to take. Each decision follows a structured format: what to do, the social reason, the causal reason, the segment and channel, the associated risk, and the experiment that validates it.
+  </Accordion>
+  <Accordion title="6. Experiments" icon="flask">
+    The A/B tests and validation experiments to run. This section points to `07_experiments.md` for full details and summarizes the priority order.
+  </Accordion>
+  <Accordion title="7. Risks" icon="triangle-exclamation">
+    The structural risks that could undermine your campaign even if individual decisions are correct — for example, sounding generic against well-known competitors, capturing high-volume but low-quality leads, or triggering reputational backlash.
+  </Accordion>
+  <Accordion title="8. Monitoring Signals" icon="radar">
+    The specific metrics and qualitative signals to track once the campaign is live. These are the real-world indicators that will tell you whether the causal hypotheses are confirmed or refuted.
+  </Accordion>
+  <Accordion title="9. Next Round" icon="arrow-rotate-right">
+    What to observe in the real world before re-running the simulation. The war room closes with a concrete recommendation for when and why to recalibrate — what data to collect and what trigger would prompt a new simulation cycle.
+  </Accordion>
+</AccordionGroup>
+
+## Recommended Decisions Format
+
+Each decision in section 5 follows this structure to make the reasoning traceable and the action unambiguous:
+
+| Field | Content |
+|---|---|
+| **What to do** | The specific action — a claim change, a channel shift, a proof point to add |
+| **Social reason** | The observed agent pattern that supports this action |
+| **Causal reason** | The mechanism that explains why this action should work |
+| **Segment / channel** | Who this applies to and where to deploy it |
+| **Risk** | What could go wrong or backfire |
+| **Experiment** | The test that validates or refutes this decision |
+
+## Example: War Room Excerpt (Demo Case)
+
+The following excerpt is from `08_war_room_final.md` in the Colombia online education demo case.
+
+```markdown
+## 2. Lectura Social
+
+El mercado simulado no rechaza la educacion online; rechaza la promesa generica.
+Los agentes mas valiosos quieren evidencia de habilidad, claridad de tiempo y una
+razon para pagar frente a alternativas gratuitas o mas reconocidas.
+
+## 3. Narrativas Emergentes
+
+- Favorable: "Esto me ayuda a demostrar una habilidad."
+- Condicional: "Me sirve si es corto, serio y aplicable."
+- Critica: "Otro certificado que promete empleo."
+- Competidora: "Una marca reconocida pesa mas."
+
+## 4. Hipotesis Causales
+
+- H1: Proyecto verificable aumenta confianza mas que certificado aislado.
+- H2: Autoridad de reclutador traduce el curso a valor laboral.
+- H3: Informacion abierta reduce defensa comercial.
+- H4: Promesa excesiva aumenta rechazo publico.
+
+## 6. Decisiones Recomendadas
+
+1. Cambiar claim hacia proyecto/habilidad verificable.
+2. Usar reclutador o experto como validador.
+3. Abrir temario y ejemplo antes de capturar datos.
+4. Usar WhatsApp como continuacion consultiva, no presion inicial.
+5. Eliminar cualquier promesa de empleo garantizado.
+
+## 9. Senales De Monitoreo
+
+- Lead calificado por canal.
+- Clics a proyecto ejemplo.
+- Preguntas sobre tiempo/resultado.
+- Comentarios sobre credibilidad.
+- Conversion de WhatsApp a cita o pago.
+
+## 10. Proxima Ronda
+
+Probar tres mensajes: certificado, proyecto verificable y aval de reclutador.
+Recalibrar agentes con resultados reales de CTR, comentarios y calidad de lead.
+```
+
+<Tip>
+  Treat the **Next Round** section as a commitment, not a suggestion. Write down the specific real-world data you will collect before re-running, the timeline for collecting it, and the threshold that would prompt you to change direction. A war room without a defined re-run trigger tends to be a one-time artifact rather than a living decision tool.
+</Tip>

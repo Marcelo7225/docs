@@ -1,0 +1,286 @@
+---
+title: "SimLab-lite Commands and Slash Shortcuts"
+sidebarTitle: "Commands"
+description: "Complete reference for all SimLab-lite slash commands you can use during a conversational simulation session."
+---
+
+SimLab-lite is a conversational engine — you drive it by talking to it, and every slash command is simply a shortcut that focuses the engine on a specific stage of the simulation workflow. You don't need to memorize commands to use SimLab-lite effectively: every command listed here can also be triggered by natural language, and the engine will recognize your intent and act accordingly. Use commands when you want precision and speed; use natural language when you're thinking out loud or exploring.
+
+## Using Commands vs. Natural Language
+
+Every slash command has a direct natural-language equivalent. Both approaches produce the same output — the command is just faster to type.
+
+| Slash command | Natural language equivalent |
+|---------------|-----------------------------|
+| `/brief` | *"Normalize the brief"* or *"Correct my brief"* |
+| `/mapa-social` | *"Build the social map"* or *"Show me the market actors and tensions"* |
+| `/agentes` | *"Create 20 agents"* or *"Adjust the agent population"* |
+| `/simular` | *"Run 5 rounds now"* or *"Simulate the campaign reactions"* |
+| `/entrevistar` | *"Interview the most skeptical profiles"* or *"Talk to the blockers"* |
+| `/causal` | *"Generate causal hypotheses"* or *"Map the causes behind the patterns"* |
+| `/prescribir` | *"Give me the decisions"* or *"What should we do based on the simulation?"* |
+| `/experimentos` | *"Design the experiments"* or *"What should we test first?"* |
+| `/war-room` | *"Close with the executive synthesis"* or *"Give me the final war room"* |
+| `/recalibrar` | *"I have new data — recalibrate"* or *"Update the simulation with these results"* |
+
+## Command Reference
+
+<AccordionGroup>
+
+<Accordion title="/brief — Normalize or correct the brief">
+
+**What it does**
+
+`/brief` takes your raw campaign input and transforms it into a structured, normalized brief. It extracts and makes explicit: the decision being informed, the offer or stimulus being tested, the target audience, the market and channels, key constraints, available evidence, known objections, and declared assumptions. If information is missing, SimLab-lite declares assumptions rather than blocking progress.
+
+**When to use it**
+
+Use `/brief` at the start of any simulation, or any time you want to correct or refine the campaign parameters before running further stages. You can also use it mid-session to update the brief after receiving new market data.
+
+**Example usage**
+
+```text
+/brief
+Offer: B2B commercial automation consulting for SMEs.
+Market: Colombia.
+Goal: generate qualified demo requests.
+Audience: business owners, commercial managers, operations leads.
+Channels: LinkedIn, WhatsApp, referrals, email.
+Constraint: limited budget, maximum 4 weeks.
+```
+
+**Output**
+
+A structured `00_brief.md` file (when running in full mode) containing the normalized decision, stimulus, audience profile, market context, restrictions, evidence base, objection inventory, and declared assumptions. In exploratory mode, the output appears inline in the conversation.
+
+</Accordion>
+
+<Accordion title="/mapa-social — Build social actors and tensions">
+
+**What it does**
+
+`/mapa-social` constructs the social landscape of your market. It maps the key actor groups, segments, influence relationships, dominant narratives, social tensions, and points of contagion or friction that shape how your campaign will move through the market.
+
+**When to use it**
+
+Use `/mapa-social` after the brief is normalized. Run it before creating agents — the social map informs which archetypes are most relevant and how they relate to each other.
+
+**Example usage**
+
+```text
+/mapa-social
+Build the social map for the B2B automation brief. Focus on decision-making dynamics
+inside SMEs and the influence channels between technical buyers and financial decision-makers.
+```
+
+**Output**
+
+A populated `01_social_map.md` file with: actor groups and segments, influence relationships, key narratives in circulation, social tensions, and contagion or friction points that the simulation will use to model how reactions spread.
+
+</Accordion>
+
+<Accordion title="/agentes — Create or adjust agents">
+
+**What it does**
+
+`/agentes` creates or updates the synthetic agent population for your simulation. Each agent gets a name, archetype basis, motivations, objections, influence level, price sensitivity, preferred channels, baseline belief, and the trigger that could move them. SimLab-lite draws from the [Agent Bank](/reference/agent-bank) and adapts archetypes to the specific context of your brief.
+
+**When to use it**
+
+Use `/agentes` after the social map is in place. You can also call it mid-simulation to add agents, adjust existing profiles, or rebalance the population after recalibration.
+
+**Example usage**
+
+```text
+/agentes
+Create 20 agents for the B2B automation campaign.
+Include at least 3 technical buyers, 2 financial decision-makers,
+and 2 internal influencers. Use the recommended balance for 18 agents
+but scale proportionally.
+```
+
+**Output**
+
+A populated `02_agents.json` file containing all agent records. Each record includes: agent ID, name, archetype, disposition group, motivations, objections, influence score, channel preferences, baseline belief state, and activation trigger.
+
+</Accordion>
+
+<Accordion title="/simular — Run simulation rounds">
+
+**What it does**
+
+`/simular` executes one or more rounds of social simulation. In each round, agents are exposed to the campaign stimulus, react individually, influence each other, surface objections, form opinions, and shift their belief states. Each round captures emergent patterns and narrative displacement — the aggregate change in how the population is thinking about your offer.
+
+**When to use it**
+
+Use `/simular` after agents are created. Run at least 3 rounds for a valid simulation; 5 rounds is the recommended default for a complete case. You can call `/simular` multiple times to add rounds incrementally.
+
+**Example usage**
+
+```text
+/simular
+Run 5 rounds for the B2B automation campaign.
+Round 1: initial exposure via LinkedIn ads.
+Round 3: introduce a case study from a comparable SME.
+Round 5: add a time-limited free consultation offer.
+```
+
+**Output**
+
+One JSON line appended to `03_rounds.jsonl` per round. Each line captures: round number, stimulus applied, agent reactions by disposition group, emergent behavioral patterns, narrative shifts, key objections surfaced, and an overall sentiment movement score.
+
+</Accordion>
+
+<Accordion title="/entrevistar — Interview agents">
+
+**What it does**
+
+`/entrevistar` conducts in-depth interviews with selected agents after the simulation rounds. Interviews reveal the reasoning behind agent reactions — what changed, what didn't, what would need to be different to move them further. The default interview set covers 7 agents: 2 promoters, 2 skeptics, 1 blocker, 1 influencer, and 1 ambiguous profile.
+
+**When to use it**
+
+Use `/entrevistar` after running your simulation rounds. Run it before generating causal hypotheses — interview insights are the primary input for the causal map.
+
+**Example usage**
+
+```text
+/entrevistar
+Interview the most skeptical profiles and both blockers.
+Focus on what objection they're holding and what evidence
+would be needed to move them.
+```
+
+**Output**
+
+A populated `04_interviews.md` file with one `###`-level section per agent interview. Each section includes: agent profile summary, interview transcript in Q&A format, key insight extracted, and what the agent said would need to change.
+
+</Accordion>
+
+<Accordion title="/causal — Generate causal hypotheses">
+
+**What it does**
+
+`/causal` translates the patterns observed in simulation rounds and interviews into structured causal hypotheses. Each hypothesis follows the format: *"If X, it could move Y because Z"* — with supporting simulated evidence, affected segments, potential confounders, real-world signals that would validate it, and a confidence level.
+
+**When to use it**
+
+Use `/causal` after interviews are complete. The quality of your causal map depends directly on having rich interview data and at least 3 simulation rounds.
+
+**Example usage**
+
+```text
+/causal
+Generate causal hypotheses from the simulation.
+Focus especially on what drove skeptics to reconsider
+and what kept blockers from moving.
+```
+
+**Output**
+
+A populated `05_causal_map.md` file with at least 3 `###`-level hypothesis sections. Each hypothesis documents: the intervention variable, the proposed mechanism, the expected outcome, affected segments, confounders, real-world validation signals, and a confidence score.
+
+</Accordion>
+
+<Accordion title="/prescribir — Generate decisions">
+
+**What it does**
+
+`/prescribir` converts your causal hypotheses into actionable prescriptive decisions. Each decision specifies what to do, the social and causal reasoning behind it, which segment and channel it targets, the associated risk level, and the experiment that would validate or refute it.
+
+**When to use it**
+
+Use `/prescribir` after the causal map is complete. Prescriptions without a causal map are opinions — the command requires causal hypotheses as input to produce disciplined decisions.
+
+**Example usage**
+
+```text
+/prescribir
+Generate prescriptive decisions from the causal map.
+Prioritize decisions that could move skeptics at low cost
+and flag any that carry high risk of backfiring.
+```
+
+**Output**
+
+A populated `06_prescriptions.md` file with at least 3 `###`-level decision sections. Each decision includes: recommended action, social rationale, causal rationale, target segment and channel, risk assessment, and linked experiment.
+
+</Accordion>
+
+<Accordion title="/experimentos — Generate experiments">
+
+**What it does**
+
+`/experimentos` designs concrete A/B experiments to test the prescriptive decisions and validate the causal hypotheses. Each experiment specifies the hypothesis being tested, the target segment, the A and B variants, the channel, primary and secondary metrics, the decision criterion, and the risk of misinterpretation.
+
+**When to use it**
+
+Use `/experimentos` after prescriptions are generated. Every good experiment answers: what hypothesis it tests, what prescription it validates or refutes, what causal mechanism it attempts to move, which segment it affects, what metric decides the outcome, and what action to take if it wins, fails, or stays inconclusive.
+
+**Example usage**
+
+```text
+/experimentos
+Design 5 experiments for the top-priority decisions.
+Include at least one experiment targeting the Informed Skeptic segment
+and one focused on the Internal Influencer activation hypothesis.
+```
+
+**Output**
+
+A populated `07_experiments.md` file with `## Experimento`-level sections per experiment. Each experiment includes: hypothesis, segment, A/B variants, channel, primary metric, secondary metric, decision threshold, and interpretation risk.
+
+</Accordion>
+
+<Accordion title="/war-room — Close with executive synthesis">
+
+**What it does**
+
+`/war-room` produces the final strategic synthesis of the entire simulation. It brings together the social reading, emergent narratives, causal hypotheses, priority segments, recommended decisions, designed experiments, identified risks, monitoring signals, and a clear view of what to do next. This is the closing artifact that makes the simulation actionable.
+
+**When to use it**
+
+Use `/war-room` when the full simulation chain is complete — brief, social map, agents, rounds, interviews, causal map, prescriptions, and experiments. It can also be run earlier for a partial synthesis if you're in exploratory mode.
+
+**Example usage**
+
+```text
+/war-room
+Close the simulation with the full executive synthesis.
+Lead with the 3 most important decisions and make the risk
+section concrete — what could go wrong if we act on each recommendation.
+```
+
+**Output**
+
+A populated `08_war_room_final.md` file with 9 sections: social reading, emergent narratives, causal hypotheses summary, priority segments, recommended decisions, experiments, risks, monitoring signals, and next simulation round recommendation.
+
+</Accordion>
+
+<Accordion title="/recalibrar — Incorporate new data and adjust agents and hypotheses">
+
+**What it does**
+
+`/recalibrar` updates the simulation when you bring in real-world data — campaign performance results, qualitative feedback, sales signals, or any new evidence. New data is recorded as facts (not assumptions), compared against simulated patterns, and used to adjust hypothesis confidence levels. Contradicted hypotheses are preserved as learning, not deleted. SimLab-lite then recommends a new round or experiment based on what the real data revealed.
+
+**When to use it**
+
+Use `/recalibrar` any time after you've run real-world campaigns or gathered market data and want to bring the simulation back into alignment with reality. It's also useful mid-simulation when a key assumption changes.
+
+**Example usage**
+
+```text
+/recalibrar
+Here's what happened in week 1:
+LinkedIn CTR was 0.8% vs. the 1.5% we assumed.
+WhatsApp responses came mostly from operations leads, not financial decision-makers.
+Two prospects asked specifically about integration with existing tools.
+Recalibrate the agents and hypotheses, then recommend what to run next.
+```
+
+**Output**
+
+Updated `memory/facts.json` with new confirmed data points, revised confidence levels in `05_causal_map.md`, adjusted agent belief states in `02_agents.json`, and a recommended next action — either a new simulation round or a targeted experiment.
+
+</Accordion>
+
+</AccordionGroup>

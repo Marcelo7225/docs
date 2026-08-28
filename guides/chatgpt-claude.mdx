@@ -1,0 +1,96 @@
+---
+title: 'Running SimLab-lite in Claude or ChatGPT Code'
+sidebarTitle: 'Claude / ChatGPT'
+description: 'Use SimLab-lite without installing a skill — paste the instructions into Claude or ChatGPT Code and run a full simulation directly.'
+---
+
+You do not need Codex or any installation to run SimLab-lite. Because the engine is entirely text-based — a structured set of instructions, workflows, and reference files — you can drop it into any capable AI conversation and get a full social marketing simulation in minutes. Claude and ChatGPT Code both handle the required context length and file manipulation well enough to run every simulation stage, from brief to executive research report.
+
+## No Installation Required
+
+SimLab-lite works as a **prompt package**: you supply the instructions and reference material directly in the conversation, and the model follows the workflow. The tradeoff is that session memory lives in the conversation context rather than in persistent local files, so you will want to keep key reference files attached throughout the session.
+
+## Set Up the Simulation
+
+<Steps>
+  <Step title="Clone or download the repository">
+    Get a local copy of SimLab-lite so you can access its files.
+
+    ```bash
+    git clone https://github.com/Marcelo7225/SimLab-lite.git
+    cd SimLab-lite
+    ```
+
+    Alternatively, download the ZIP from GitHub and unzip it on your machine.
+  </Step>
+
+  <Step title="Copy SKILL.md into your conversation">
+    Open `SKILL.md` in any text editor, select all of its contents, and paste them into the chat as your first message. This gives the model the complete simulation workflow, all operational rules, and the reference map it needs to run each stage.
+  </Step>
+
+  <Step title="Attach or paste the reference files as needed">
+    The references give the model deeper guidance for specific stages. Attach or paste them when you reach the corresponding phase — or load them all upfront if your context window allows.
+
+    | File | When to use |
+    |---|---|
+    | `references/workflow.md` | Full phase-by-phase execution guide |
+    | `references/agent_bank.md` | Creating and balancing agent archetypes |
+    | `references/causal_prescriptive.md` | Formulating causal hypotheses and experiments |
+    | `references/operator_playbook.md` | Running full sessions, recalibrating, closing cases |
+  </Step>
+
+  <Step title="Ask the model to create a case folder">
+    Tell the model to scaffold a case structure using the templates in `assets/templates/`. This mirrors what `create_case.py` does and gives the model a consistent set of file names to write to as it progresses through the simulation.
+  </Step>
+
+  <Step title="Send the recommended starter prompt">
+    Use the prompt below to formally kick off the simulation. Adjust the details to match your campaign.
+
+    ```
+    I want to run SimLab-lite as a conversational engine.
+    Use the flow from SKILL.md and the repo references.
+    Create a social marketing simulation with local session memory,
+    synthetic agents, rounds, interviews, causal hypotheses,
+    prescriptions and final war room.
+    If the case is for client presentation, generate the executive research report too.
+    ```
+  </Step>
+</Steps>
+
+## Platform-Specific Tips
+
+<Tabs>
+  <Tab title="Claude">
+    Claude handles long reference files exceptionally well and maintains coherence across multi-stage workflows. Use these practices to get the best results:
+
+    - **Load references upfront.** Attach `references/workflow.md` and `references/agent_bank.md` at the very start of the conversation, alongside `SKILL.md`. Claude will draw on them throughout without you needing to re-supply them.
+    - **Use Projects for persistent context.** If you are running a multi-session campaign, create a Claude Project and pin the reference files there. The files remain in context across every conversation in that project.
+    - **Request explicit file content.** Ask Claude to write out each case file in full (e.g., "Write the complete `02_agents.json` now") so you can copy and save each artifact locally as the session progresses.
+    - **Anchor stage transitions.** When moving from one simulation phase to the next, briefly acknowledge the previous output ("Agents look good — now run 5 rounds") to keep Claude's generation grounded in what was already established.
+    - **Attach `references/research_reporting.md`** before requesting the executive research report. Claude will follow its structure for a polished, traceable deliverable.
+  </Tab>
+
+  <Tab title="ChatGPT Code">
+    ChatGPT with Code Interpreter (Advanced Data Analysis) adds local file creation and Python execution on top of the conversational engine. Use these practices to take full advantage:
+
+    - **Enable Code Interpreter mode.** Start a new conversation and confirm that Code Interpreter is active. This lets the model create, read, and modify files in the session's sandbox, closely replicating the Codex skill experience.
+    - **Upload reference files as attachments.** Upload `SKILL.md`, `references/workflow.md`, `references/agent_bank.md`, and `references/causal_prescriptive.md` as files at the start. ChatGPT will parse and reference them as needed.
+    - **Let it run `validate_case.py`.** Upload `scripts/validate_case.py` along with your case folder and ask ChatGPT Code to execute the validator. You will get a live `"completion_score"` without leaving the chat.
+    - **Use the demo case as a grounding example.** Upload `assets/demo_case/` so the model can see a fully completed simulation and use it as a quality reference when generating your case's outputs.
+    - **Download artifacts at each stage.** After each major file is written (agents, rounds, war room, etc.), download it from the session before the context resets. ChatGPT Code sessions do not persist across browser sessions.
+  </Tab>
+</Tabs>
+
+## Session Memory Limitation
+
+Without the Codex skill infrastructure and local file system, session memory depends entirely on what stays inside the conversation context. If the conversation resets or the context window fills up, earlier simulation outputs may no longer be directly accessible to the model.
+
+To work around this:
+
+- Save each case file locally as soon as the model writes it.
+- Re-attach previously generated files at the start of a follow-up session.
+- Use the `/recalibrar` command — or tell the model "incorporate this new data" — to bring in real-world data between sessions without losing prior context.
+
+<Note>
+  If you need full persistence and multi-session continuity, install SimLab-lite as a Codex local skill. See [Using SimLab-lite as a Codex Local Skill](/guides/codex-skill) for setup instructions.
+</Note>

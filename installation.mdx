@@ -1,0 +1,174 @@
+---
+title: 'Install SimLab-lite as a Codex Skill or Standalone'
+sidebarTitle: 'Installation'
+description: 'Set up SimLab-lite three ways: Codex local skill, standalone cloned repo, or a prompt package pasted into Claude and ChatGPT Code.'
+---
+
+SimLab-lite has no server, database, or dashboard — all session memory is local files in the case folder. That simplicity means you can deploy it in whichever way best fits your existing workflow: register it as a persistent Codex skill, clone it as a plain repo, or paste its instructions directly into Claude or ChatGPT Code without any local setup at all. Pick the option below that matches your environment.
+
+<Note>
+  SimLab-lite has no server, database, or dashboard. All session memory lives as local files inside your case folder (`cases/<your-slug>/`). Nothing is sent to an external service beyond the conversation you are already having with your AI environment.
+</Note>
+
+<Tabs>
+  <Tab title="Codex Skill">
+    Installing SimLab-lite as a local Codex skill lets you activate the full simulation engine with a single reference in any future conversation — no pasting, no file-attaching required.
+
+    **1. Clone into your Codex skills folder**
+
+    ```bash
+    cd ~/.codex/skills
+    git clone https://github.com/Marcelo7225/SimLab-lite.git social-marketing-sim
+    ```
+
+    Codex will automatically discover any directory under `~/.codex/skills/` as an available skill. The folder name `social-marketing-sim` becomes the skill handle you use in prompts.
+
+    **2. Verify the skill is available**
+
+    Open Codex and confirm the skill appears in your skill list. If it does not show up immediately, restart the Codex session.
+
+    **3. Run your first simulation**
+
+    Activate the skill and hand it a brief in a single prompt:
+
+    ```text
+    Use social-marketing-sim.
+    Simulate a marketing campaign for a new B2B offer.
+    I want 20 agents, 5 rounds, interviews, causal map, decisions and experiments.
+    Include executive research report for client.
+    ```
+
+    Codex reads `SKILL.md` automatically, pulls in the relevant reference files (`workflow.md`, `agent_bank.md`, `causal_prescriptive.md`, and others), and creates local session files under `cases/` as the simulation progresses.
+
+    **4. Update the skill later**
+
+    Pull the latest changes from inside the skill folder:
+
+    ```bash
+    cd ~/.codex/skills/social-marketing-sim
+    git pull
+    ```
+  </Tab>
+
+  <Tab title="Standalone Repo">
+    Use this option when you want to run SimLab-lite from a cloned repo without registering it as a Codex skill — useful for one-off projects, team environments, or when you prefer to manage the files manually.
+
+    **1. Clone the repository**
+
+    ```bash
+    git clone https://github.com/Marcelo7225/SimLab-lite.git
+    cd SimLab-lite
+    ```
+
+    **2. Validate the demo case**
+
+    Confirm everything is working correctly before you start a real simulation:
+
+    ```bash
+    python scripts/validate_case.py assets/demo_case --json
+    ```
+
+    Expected output:
+
+    ```json
+    {
+      "status": "complete",
+      "completion_score": 100
+    }
+    ```
+
+    If the score is below 100, check that you are running the script from the repo root and that Python 3.8+ is available on your path.
+
+    **3. Create a new case folder**
+
+    Use the helper script to scaffold a fresh case with local memory files:
+
+    ```bash
+    python scripts/create_case.py my-campaign --root cases --agents 18
+    ```
+
+    This creates `cases/my-campaign/` with all the expected template files pre-populated and ready for the simulation engine to fill in.
+
+    **4. Open your AI environment and point it at the repo**
+
+    Open Codex, ChatGPT Code, or Claude. Attach or reference `SKILL.md` and the files under `references/` to give the model full context, then hand it your brief.
+  </Tab>
+
+  <Tab title="Claude / ChatGPT Code">
+    You do not need to install anything to use SimLab-lite with Claude or ChatGPT Code. The entire engine is expressed in plain-text instruction files that you copy into the conversation.
+
+    **1. Clone or download the repository**
+
+    ```bash
+    git clone https://github.com/Marcelo7225/SimLab-lite.git
+    ```
+
+    Alternatively, download the repo as a ZIP from GitHub and unzip it locally.
+
+    **2. Copy the SKILL.md instructions into your conversation**
+
+    Open `SKILL.md` in any text editor, select all, and paste the contents into a new Claude or ChatGPT Code conversation. This is the complete operating manual for the simulation engine.
+
+    **3. Attach the reference files**
+
+    For deeper structure, attach or paste the following files into the same conversation:
+
+    - `references/workflow.md` — end-to-end phase guide
+    - `references/agent_bank.md` — 24 agent archetypes for balanced populations
+    - `references/causal_prescriptive.md` — causal hypothesis and experiment framework
+    - `references/operator_playbook.md` — session management and recalibration guide
+
+    **4. Ask the model to scaffold a case folder**
+
+    Tell the model to use `assets/templates/` as the basis for a new case folder, so your session has a local file structure from the start.
+
+    **5. Start your simulation**
+
+    Use the recommended activation prompt:
+
+    ```text
+    I want to run SimLab-lite as a conversational engine.
+    Use the flow from SKILL.md and the repo references.
+    Create a social marketing simulation with local session memory,
+    synthetic agents, rounds, interviews, causal hypotheses,
+    prescriptions and final war room.
+    If the case is for client presentation, generate the executive research report too.
+    ```
+
+    The model will work through each phase of the workflow sequentially, producing all artifacts and keeping session memory in the case folder structure.
+
+    <Tip>
+      If your conversation window has a file-size limit, prioritise attaching `SKILL.md` and `references/workflow.md`. The other reference files can be pasted in later when you reach the corresponding phase (e.g., attach `agent_bank.md` before the agents step).
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Repo Structure at a Glance
+
+Once you have cloned the repo, here is what each component does:
+
+| Component | Purpose |
+|---|---|
+| `SKILL.md` | Primary operating instructions for the conversational engine |
+| `agents/openai.yaml` | Codex / OpenAI agent configuration |
+| `references/workflow.md` | Complete phase-by-phase workflow guide |
+| `references/agent_bank.md` | 24 marketing agent archetypes |
+| `references/causal_prescriptive.md` | Causal and prescriptive decision framework |
+| `references/research_reporting.md` | Executive research report guide |
+| `references/operator_playbook.md` | Session management, recalibration, and closure guide |
+| `assets/templates/` | Starter templates for each case file |
+| `assets/demo_case/` | A fully completed and validated example case |
+| `scripts/create_case.py` | Scaffolds a new case folder with local memory files |
+| `scripts/validate_case.py` | Checks whether a case meets the completion criteria |
+| `scripts/write_demo_case.py` | Regenerates the bundled demo case from scratch |
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Run a full simulation immediately using the complete B2B example prompt.
+  </Card>
+  <Card title="Workflow" icon="diagram-project" href="/workflow">
+    Understand every simulation phase and the checkpoint logic that keeps sessions on track.
+  </Card>
+</CardGroup>

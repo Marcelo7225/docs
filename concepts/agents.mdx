@@ -1,0 +1,121 @@
+---
+title: 'Synthetic Agents: The Population of Your Market'
+sidebarTitle: 'Agents'
+description: 'Understand how SimLab-lite builds synthetic agent populations, how archetypes are selected, and how each agent shapes the simulation.'
+---
+
+Agents are the heart of every SimLab-lite simulation. Each agent is a small, structured synthetic profile that represents a plausible type of person in your market — not a real customer, but a coherent behavioral model with its own motivations, objections, influence level, preferred channels, price sensitivity, and a specific trigger that can shift its decision. When agents react to stimuli across simulation rounds, their individual differences produce the friction patterns, narrative shifts, and adoption signals that make the simulation useful.
+
+## What an Agent Is
+
+An agent is a **JSON record** that encodes the following behavioral dimensions:
+
+| Field | What it represents |
+|---|---|
+| `agent_id` | Unique identifier (`A01`, `A02`, …) |
+| `name` | A descriptive label reflecting the archetype |
+| `segment` | The archetype category from the 24-archetype bank |
+| `role` | Functional position in the simulation (e.g., receptive, skeptic, blocker, influencer) |
+| `motivations` | Core drivers — what the agent is trying to achieve or avoid |
+| `objections` | The friction points most likely to prevent action |
+| `influence_level` | Float 0–1: how much this agent shapes the beliefs of others |
+| `risk_sensitivity` | Float 0–1: how strongly the agent weights potential downside |
+| `price_sensitivity` | Float 0–1: how much price affects decision likelihood |
+| `channel_habits` | Primary channels where this agent discovers, evaluates, and decides |
+| `baseline_belief` | What the agent believes before seeing your stimulus |
+| `decision_trigger` | The specific condition, message, or proof that can move this agent toward action |
+| `likely_reaction` | Initial reaction type: interest, conditional, skepticism, or criticism |
+
+These fields directly shape how an agent behaves during rounds — which stimuli it responds to, what quotes it might plausibly say, and whether it shifts, blocks, or amplifies a narrative.
+
+## Default Population Size
+
+SimLab-lite uses **18 agents by default** when you don't specify a count. You can request between 15 and 30 agents. For most briefs, 18 gives enough diversity without making rounds unwieldy. Use 30 when you need to model a market with high segment heterogeneity or multiple competing narratives.
+
+To control the population, specify the count in your brief, name specific archetypes, or describe your audience in plain language — SimLab-lite selects and balances the profiles for you.
+
+## Required Role Distribution
+
+Every population must include all five role categories. Skipping any one of them produces blind spots in the simulation — typically, teams that skip blockers miss the objections that kill real campaigns.
+
+### Recommended Balance
+
+**18 agents:**
+
+| Role | Count |
+|---|---|
+| Receptive (promoters) | 5 |
+| Pragmatic / Neutral | 5 |
+| Skeptical | 4 |
+| Blockers | 2 |
+| Influencers | 2 |
+
+**30 agents:**
+
+| Role | Count |
+|---|---|
+| Receptive (promoters) | 8 |
+| Pragmatic / Neutral | 9 |
+| Skeptical | 7 |
+| Blockers | 3 |
+| Influencers | 3 |
+
+## The 24-Archetype Bank
+
+SimLab-lite draws agents from a bank of 24 named archetypes, each with predefined channel habits, trigger types, and objection patterns. A few examples:
+
+- **Pragmatic Explorer** — Compares options to solve a concrete need; triggered by price clarity and step-by-step transparency.
+- **Informed Skeptic** — Actively avoids being deceived; triggered by verifiable proof and transparent terms.
+- **Expert Influencer** — Moves others without being the final buyer; triggered by shareable material with ROI evidence or technical cases.
+- **Silent Researcher** — Consumes information before identifying themselves; triggered by useful content without early pressure to convert.
+- **Promotional Hunter** — Activated by economic opportunity; triggered by a verifiable discount.
+- **Long-Range Planner** — Thinks in scalability and continuity; triggered by roadmaps and permanence signals.
+
+The full bank covers 24 archetypes spanning consumer and B2B profiles, early adopters, financial gatekeepers, community leaders, reactivated users, and more. Reference `references/agent_bank.md` for the complete list when building populations for specific markets.
+
+## Sample Agent Record
+
+The following is a realistic agent object from the demo case (Online Education, Colombia). Notice how each field maps directly to a behavior the simulation can surface in rounds and interviews:
+
+```json
+{
+  "agent_id": "A09",
+  "name": "Expert Influencer",
+  "segment": "Expert Influencer",
+  "role": "influencer",
+  "motivations": [
+    "improve employability",
+    "reduce uncertainty"
+  ],
+  "objections": [
+    "generic certificate",
+    "lack of time",
+    "unclear ROI"
+  ],
+  "influence_level": 0.8,
+  "risk_sensitivity": 0.75,
+  "price_sensitivity": 0.5,
+  "channel_habits": ["LinkedIn"],
+  "baseline_belief": "Wants concrete evidence before sharing or endorsing.",
+  "decision_trigger": "Verifiable portfolio project and plausible outcome.",
+  "likely_reaction": "conditional interest",
+  "notes": "Synthetic agent for simulation — not real data."
+}
+```
+
+### How These Fields Drive Round Behavior
+
+- **`influence_level: 0.8`** — When this agent reacts positively, other agents in the simulation are more likely to shift toward interest. When it reacts negatively, the narrative can polarize quickly.
+- **`objections: ["generic certificate"]`** — In round 1, this agent withholds endorsement until the stimulus proves substantive skill over decorative credentials.
+- **`decision_trigger`** — In round 4 (adjusted stimulus: verifiable portfolio + recruiter endorsement), this agent shifts to conditional support and becomes a potential amplifier on LinkedIn.
+- **`channel_habits: ["LinkedIn"]`** — Prescriptions and experiments targeting this agent should route through LinkedIn content, not WhatsApp or Instagram.
+
+## How to Control the Population
+
+You have three levers:
+
+1. **Specify a count** — `"I want 22 agents"` — SimLab-lite balances the distribution and selects archetypes.
+2. **Name archetypes** — `"Include a Informed Skeptic, a Financial Decision-Maker, and two Expert Influencers"` — SimLab-lite fills the rest proportionally.
+3. **Describe your audience** — `"SMB owners, commercial managers, and operations leads in B2B Colombia"` — SimLab-lite maps your description to the closest archetypes and builds the population.
+
+You don't need to write agent JSON by hand. The goal is to give SimLab-lite enough context to make the population recognizable to someone who knows your real market.

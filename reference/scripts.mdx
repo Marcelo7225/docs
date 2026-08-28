@@ -1,0 +1,183 @@
+---
+title: "CLI Scripts: Create, Validate, and Manage Cases"
+sidebarTitle: "Scripts"
+description: "Reference for the three SimLab-lite Python scripts that create cases, validate completeness, and regenerate the demo."
+---
+
+SimLab-lite ships three Python scripts that manage the lifecycle of local case folders from the command line. Use them to scaffold a new simulation case before you start a session, validate that a completed case meets all structural requirements, or regenerate the demo case bundled with the repository. All three scripts live in the `scripts/` directory and require only Python's standard library — no additional dependencies.
+
+---
+
+## `create_case.py`
+
+Creates a local case folder populated with all template files and an initialized `session.json`. Run this script before starting a full simulation session so that SimLab-lite has a persistent, structured workspace to write artifacts into.
+
+### Usage
+
+```bash
+python scripts/create_case.py <case-name> [--root <path>] [--agents <count>] [--force]
+```
+
+### Arguments
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| `case_name` | positional | *(required)* | Case name or slug. The script automatically slugifies it (lowercase, hyphens, no special characters). |
+| `--root` | option | `cases` | Root directory where the case folder is created. |
+| `--agents` | option | `18` | Default target agent count stored in `session.json`. |
+| `--force` | flag | `false` | Overwrite existing template files if the case folder already exists. Without `--force`, existing files are left untouched. |
+
+### What It Creates
+
+Running the script produces the following structure:
+
+```text
+cases/<case-slug>/
+  00_brief.md
+  01_social_map.md
+  02_agents.json
+  03_rounds.jsonl
+  04_interviews.md
+  05_causal_map.md
+  06_prescriptions.md
+  07_experiments.md
+  08_war_room_final.md
+  09_research_report.md
+  CASE_INDEX.md
+  session.json
+  memory/
+    facts.json
+    assumptions.json
+    unresolved_questions.json
+    decisions.jsonl
+    checkpoints.jsonl
+```
+
+All 11 template files are copied from `assets/templates/`. The `session.json` is initialized with a SHA-1 session ID, timestamps, `current_stage: "brief"`, and `completion_score: 0`. The three `memory/*.json` files start as empty arrays (`[]`); the two `memory/*.jsonl` files start empty (append-only logs).
+
+### Example
+
+```bash
+python scripts/create_case.py my-campaign --root cases --agents 18
+# Output: /path/to/cases/my-campaign
+```
+
+The script prints the full path of the created case directory on success. Pipe it or copy it — you'll use this path with `validate_case.py`.
+
+---
+
+## `validate_case.py`
+
+Validates the structural completeness of a case folder by checking that all required files exist, are non-empty, and meet minimum content thresholds. Use it to verify a completed simulation before delivering it, or to check progress mid-session.
+
+### Usage
+
+```bash
+python scripts/validate_case.py <case-dir> [--min-agents N] [--min-rounds N] [--min-interviews N] [--json]
+```
+
+### Arguments
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| `case_dir` | positional | *(required)* | Path to the case folder to validate. |
+| `--min-agents` | option | `15` | Minimum number of agents required in `02_agents.json`. |
+| `--min-rounds` | option | `3` | Minimum number of valid JSON lines in `03_rounds.jsonl`. |
+| `--min-interviews` | option | `7` | Minimum number of `###` sections in `04_interviews.md`. |
+| `--json` | flag | `false` | Output results as JSON instead of plain text. |
+
+### Checks Performed
+
+The validator runs nine checks. A case is considered **complete** only when all nine pass.
+
+| Check | What it verifies |
+|-------|-----------------|
+| `required_files_present` | All 11 required files exist in the case folder. |
+| `required_files_nonempty` | Every required file contains non-whitespace content. |
+| `agent_count_gte_min` | `02_agents.json` contains at least `--min-agents` agent records (default 15). |
+| `round_count_gte_min` | `03_rounds.jsonl` contains at least `--min-rounds` valid JSON lines (default 3). |
+| `interview_count_gte_min` | `04_interviews.md` contains at least `--min-interviews` `###` sections (default 7). |
+| `has_causal_hypotheses` | `05_causal_map.md` contains at least 3 `###` sections. |
+| `has_prescriptions` | `06_prescriptions.md` contains at least 3 `###` sections. |
+| `has_experiments` | `07_experiments.md` contains at least 3 `## Experimento` markers. |
+| `has_research_report` | `09_research_report.md` contains at least 10 `## ` section headers. |
+
+The `completion_score` is the percentage of checks that passed (0–100, rounded to the nearest integer).
+
+### Example Output
+
+**Plain text (default):**
+
+```text
+status: complete
+completion_score: 100
+required_files_present: ok
+required_files_nonempty: ok
+agent_count_gte_min: ok
+round_count_gte_min: ok
+interview_count_gte_min: ok
+has_causal_hypotheses: ok
+has_prescriptions: ok
+has_experiments: ok
+has_research_report: ok
+```
+
+**JSON (with `--json`):**
+
+```json
+{
+  "case_dir": "/path/to/cases/my-campaign",
+  "status": "complete",
+  "completion_score": 100,
+  "checks": {
+    "required_files_present": true,
+    "required_files_nonempty": true,
+    "agent_count_gte_min": true,
+    "round_count_gte_min": true,
+    "interview_count_gte_min": true,
+    "has_causal_hypotheses": true,
+    "has_prescriptions": true,
+    "has_experiments": true,
+    "has_research_report": true
+  },
+  "missing": [],
+  "empty": [],
+  "counts": {
+    "agents": 18,
+    "rounds": 5,
+    "interviews": 8,
+    "causal_hypotheses": 4,
+    "prescriptions": 5,
+    "experiments": 5,
+    "research_report_sections": 12
+  }
+}
+```
+
+The script exits with code `0` when all checks pass, and `1` when any check fails — making it composable in CI pipelines or shell scripts.
+
+---
+
+## `write_demo_case.py`
+
+Regenerates the complete demo case that ships with SimLab-lite at `assets/demo_case/`. The demo is a fully completed simulation you can inspect, reference, or use to verify that your installation is working correctly.
+
+### Usage
+
+```bash
+python scripts/write_demo_case.py
+```
+
+### Arguments
+
+This script takes no arguments. It runs with no configuration — it simply overwrites all demo case files with freshly generated content.
+
+### What It Does
+
+Running the script regenerates every file inside `assets/demo_case/` — all 11 case files, `session.json`, and the full `memory/` layer — with a complete, valid simulation. After it finishes, validate the result to confirm everything is in order:
+
+```bash
+python scripts/validate_case.py assets/demo_case --json
+```
+
+A healthy output shows `"status": "complete"` and `"completion_score": 100`. Use the demo case as a reference for what a finished simulation looks like at every stage.

@@ -1,0 +1,78 @@
+---
+title: 'Running Simulation Rounds and Reading Results'
+sidebarTitle: 'Simulation'
+description: 'Run multi-round social reaction simulations with SimLab-lite and learn how to interpret agent behavior, narrative shifts, and emerging patterns.'
+---
+
+Simulation rounds are where your strategy gets stress-tested. You expose your agents — buyers, skeptics, blockers, influencers — to a stimulus and watch how they react, converse, compare, and either move toward adoption or harden into resistance. Each round adds a new layer of social complexity, revealing friction that would otherwise only surface after you have already spent your budget.
+
+## How to Trigger Rounds
+
+Start a simulation in either of these ways:
+
+- **Use the `/simular` command** — optionally followed by the number of rounds you want to run (for example, `/simular 5`).
+- **Use natural language** — for example, *"run 5 rounds"*, *"simulate exposure and friction"*, or *"simulate the full sequence"*.
+
+SimLab-lite will run the rounds sequentially and produce a structured output for each one in `03_rounds.jsonl`, with one JSON line per round.
+
+## What Happens in Each Round
+
+Every round exposes your agents to a specific situation or stimulus. Agents react individually, then socially — they compare notes, amplify concerns, validate or dismiss the stimulus, and either shift their belief state or dig in. Each round captures:
+
+- **A summary** of what happened across the agent population
+- **Key reactions** from the most active or extreme agents
+- **Representative quotes** — simulated statements that reflect each agent's posture
+- **Behavioral signals** — actions like clicking, asking questions, objecting, or sharing
+- **Pattern shifts** — which narratives gained ground and which lost it
+- **Narrative displacement** — which story is winning the room and which is being crowded out
+
+## The Five Canonical Round Types
+
+<Steps>
+  <Step title="Round 1 — Initial Exposure">
+    Agents encounter your stimulus for the first time. This round reveals first-impression reactions, immediate trust signals, and which segments show conditional interest vs. immediate resistance. Expect polarization: some agents see value, others ask for evidence.
+  </Step>
+  <Step title="Round 2 — Social Comparison">
+    Agents compare your offer against competitors, substitutes, and free alternatives. This is the round where "why pay for this when Coursera / YouTube / a well-known brand exists?" surfaces most clearly. The round forces you to justify the value differential explicitly.
+  </Step>
+  <Step title="Round 3 — Objections and Friction">
+    Objections harden and blockers become vocal. Price, time, credibility gaps, and reputational risks all surface here. This is often the most revealing round — it surfaces the structural reasons your campaign might fail, not just the surface-level doubts.
+  </Step>
+  <Step title="Round 4 — Message Adjustment">
+    You introduce a modified stimulus — a reframed claim, a new proof point, an authority figure, or a different offer structure — and observe whether trust shifts. This round tests whether the mechanism you hypothesize actually moves the agents you need to move.
+  </Step>
+  <Step title="Round 5 — Simulated Outcome">
+    The population settles into final positions. Converters, blockers, and the undecided crystallize. This round gives you the final narrative displacement picture: who moved, who hardened, and what triggered each outcome.
+  </Step>
+</Steps>
+
+## Minimum and Ideal Round Count
+
+Run at least **3 rounds** to surface initial reactions, social comparison, and core objections. Run **5 rounds** whenever possible — rounds 4 and 5 reveal whether your proposed solutions actually shift agent behavior or merely reduce surface resistance without touching the underlying mechanism.
+
+<Warning>
+  Stopping at 2 rounds means you see first-impression reactions but miss the social amplification effects that happen as agents compare notes. A campaign that looks viable after round 1 can collapse in round 3 when comparison-driven objections take hold.
+</Warning>
+
+## How to Read Narrative Displacement
+
+Narrative displacement is the central output to track across rounds. It answers: *which story is winning, and at whose expense?*
+
+Look for these signals in each round's output:
+
+| Signal | What It Means |
+|---|---|
+| Favorable narrative gains share | Your stimulus is successfully competing with the critical narratives |
+| Critical narrative hardening | Objections are becoming more entrenched, not less |
+| Conditional narrative growing | Agents are interested but waiting for a specific proof point |
+| Competitive narrative dominating | Agents are mentally anchoring to a rival brand or free alternative |
+| Conversion events | Specific agents shift from skeptical to interested after a trigger |
+| Blocking events | Specific agents move from neutral to resistant after a misread signal |
+
+## Deepening Insights After Rounds
+
+Once your rounds are complete, use `/entrevistar` to go deeper with the agents whose behavior is most important to understand. Interviews let you ask directly: what changed your mind, what would it take to move you, and what would you say publicly. See the [Interviews](/workflow/interviews) page for the full protocol.
+
+<Tip>
+  Use `/recalibrar` as soon as you receive preliminary real-world data — even partial results like early CTR, qualitative comments from a small test, or recruiter feedback. SimLab-lite will record your new data as facts (not assumptions), compare them against simulated patterns, adjust agent confidence levels, and propose a new round or experiment. The earlier you recalibrate, the more accurate your remaining simulation becomes.
+</Tip>
